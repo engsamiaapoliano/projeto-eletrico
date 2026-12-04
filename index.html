@@ -2,1258 +2,1712 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gerador de Projeto Elétrico DXF — NBR 5410 / Enel-CE (220V)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Dra. Éryda Dutra" />
+  <meta name="theme-color" content="#5C1D2E" />
+  <title>Consultório Digital — Dra. Éryda Dutra | Psicologia Clínica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #0b1120;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-2: #eab308;
-      --danger: #ef4444;
+      --bg-linen: #FAF6F0;
+      --bg-card: #FFFFFF;
+      --bg-sidebar: #F4EDE3;
+      --bordo: #5C1D2E;
+      --bordo-hover: #471422;
+      --bordo-soft: #F7ECEF;
+      --sage: #6E8576;
+      --sage-soft: #EDF2EE;
+      --gold: #B68D40;
+      --text-main: #2A1E21;
+      --text-muted: #6E5D61;
+      --border: #E5DDD2;
+      --shadow: 0 4px 20px rgba(92, 29, 46, 0.06);
+      --radius: 16px;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      display: grid;
-      grid-template-columns: 370px 1fr;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-linen);
+      color: var(--text-main);
+      line-height: 1.55;
       min-height: 100vh;
-    }
-    aside {
-      background: var(--panel);
-      border-right: 1px solid var(--border);
-      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      overflow-y: auto;
-      max-height: 100vh;
     }
-    main {
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .app-shell {
       display: flex;
-      flex-direction: column;
-      padding: 16px;
-      gap: 12px;
-      min-width: 0;
-    }
-    h1 { font-size: 1.05rem; margin: 0 0 4px; }
-    .sub { font-size: 0.78rem; color: var(--muted); }
-    .card {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-    }
-    .card h2 {
-      font-size: 0.85rem;
-      margin: 0 0 8px;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    input[type="file"], input[type="text"], input[type="number"], select {
+      min-height: 100vh;
       width: 100%;
-      padding: 7px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: var(--text);
-      font-size: 0.82rem;
     }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 6px;
-      padding: 9px 12px;
-      font-weight: 600;
-      font-size: 0.82rem;
-      transition: opacity 0.15s;
-    }
-    button:hover { opacity: 0.9; }
-    .btn-primary { background: var(--accent); color: #052e16; width: 100%; }
-    .btn-secondary { background: #334155; color: var(--text); }
-    .btn-warn { background: var(--accent-2); color: #1f1300; width: 100%; }
-    .tue-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-    .tue-item {
+
+    .sidebar {
+      width: 280px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 24px 18px;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      flex-shrink: 0;
+    }
+
+    .profile-box {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 12px;
+      cursor: pointer;
+    }
+
+    .avatar-circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 3px solid var(--bordo);
+      overflow: hidden;
+      background: var(--bordo-soft);
+      display: flex;
       align-items: center;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 8px;
-      font-size: 0.76rem;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(92, 29, 46, 0.14);
     }
-    .tue-item button {
-      background: var(--danger);
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-badge {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: var(--bordo);
       color: #fff;
-      padding: 3px 7px;
-      font-size: 0.7rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg-sidebar);
     }
-    .toolbar {
+
+    .profile-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--bordo);
+      line-height: 1.2;
+    }
+
+    .profile-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .profile-quote {
+      font-style: italic;
+      font-size: 0.76rem;
+      color: var(--sage);
+      margin-top: 4px;
+    }
+
+    .crp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 4px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--bordo);
+      cursor: pointer;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 20px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border: none;
+      background: transparent;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(92, 29, 46, 0.06);
+      color: var(--bordo);
+    }
+
+    .nav-btn.active {
+      background: var(--bordo);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(92, 29, 46, 0.2);
+    }
+
+    .lgpd-badge {
+      background: var(--sage-soft);
+      border: 1px solid rgba(110, 133, 118, 0.25);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.74rem;
+      color: #3B4D42;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 28px 32px;
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .topbar-mobile {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .bow-icon {
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .page-header {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
       justify-content: space-between;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 14px;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
-    .canvas-wrap {
-      flex: 1;
-      background: #ffffff;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      position: relative;
-      min-height: 520px;
+
+    .page-title {
+      font-size: 1.9rem;
+      color: var(--bordo);
+      line-height: 1.15;
     }
-    canvas { width: 100%; height: 100%; display: block; }
-    .summary-grid {
+
+    .page-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
     }
-    .kpi {
-      background: var(--panel);
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 12px;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
     }
-    .kpi .k-label { font-size: 0.72rem; color: var(--muted); }
-    .kpi .k-val { font-size: 0.98rem; font-weight: 700; margin-top: 2px; color: #4ade80; }
-    .log {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
-      color: #cbd5e1;
-      max-height: 120px;
-      overflow-y: auto;
-      white-space: pre-line;
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--bordo);
+      margin-top: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--bordo);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--bordo-hover);
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .btn-sage:hover {
+      background: #5B7062;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--bordo);
+      color: var(--bordo);
+    }
+
+    .btn-danger {
+      background: #FDF2F2;
+      color: #B42318;
+      border-color: #FECDCA;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background: #FFFEFC;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--bordo);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .voice-panel {
+      background: var(--bordo-soft);
+      border: 1px solid rgba(92, 29, 46, 0.18);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .voice-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .speaker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .speaker-psi {
+      background: var(--bordo);
+      color: #fff;
+    }
+
+    .speaker-pac {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .recording-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #DC2626;
+      display: inline-block;
+      animation: pulse 1.1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.9); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.5; }
+      100% { transform: scale(0.9); opacity: 1; }
+    }
+
+    .interim-box {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-style: italic;
+      display: none;
+    }
+
+    .list-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FFFEFC;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .badge-bordo { background: var(--bordo-soft); color: var(--bordo); }
+    .badge-sage { background: var(--sage-soft); color: #3B4D42; }
+
+    .gift-card {
+      background: linear-gradient(145deg, #FFFDF9 0%, #F7EFE5 100%);
+      border: 2px solid var(--bordo);
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(92, 29, 46, 0.1);
+    }
+
+    #print-sheet-wrapper {
+      display: none;
+    }
+
+    .clean-mode-bar {
+      display: none;
+      background: var(--bordo);
+      color: #fff;
+      padding: 12px 20px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    body.clean-print-mode .app-shell,
+    body.clean-print-mode .topbar-mobile,
+    body.clean-print-mode .bottom-nav {
+      display: none !important;
+    }
+
+    body.clean-print-mode .clean-mode-bar {
+      display: flex;
+    }
+
+    body.clean-print-mode #print-sheet-wrapper {
+      display: block;
+      max-width: 800px;
+      margin: 24px auto;
+      background: #fff;
+      padding: 48px 54px;
+      border: 1px solid #DDD;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    }
+
+    .a4-header {
+      border-bottom: 2px solid var(--bordo);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .a4-body {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #1F1F1F;
+      white-space: pre-wrap;
+    }
+
+    .a4-footer {
+      margin-top: 56px;
+      text-align: center;
+    }
+
+    .signature-line {
+      width: 280px;
+      border-top: 1px solid #333;
+      margin: 0 auto 6px;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+      }
+      .app-shell, .topbar-mobile, .bottom-nav, .clean-mode-bar {
+        display: none !important;
+      }
+      #print-sheet-wrapper {
+        display: block !important;
+        padding: 12mm 15mm !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+      }
+    }
+
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-sidebar);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 40;
+      justify-content: space-around;
+    }
+
+    .bottom-nav button {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 6px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .bottom-nav button.active {
+      color: var(--bordo);
+      background: rgba(92, 29, 46, 0.08);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      right: 20px;
+      background: var(--bordo);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .sidebar { display: none; }
+      .topbar-mobile { display: flex; }
+      .bottom-nav { display: flex; }
+      .main-content { padding: 20px 16px 92px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .page-title { font-size: 1.55rem; }
     }
   </style>
 </head>
 <body>
-  <aside>
-    <div>
-      <h1>DXF &rarr; Projeto El&eacute;trico</h1>
-      <div class="sub">NBR 5410 + NBR 5444 + Enel-CE (220 V Monof&aacute;sico)</div>
-    </div>
 
-    <div class="card">
-      <h2>1. Arquivo DXF Arquitet&ocirc;nico</h2>
-      <label for="dxfFile">Upload do DXF (em metros, ex.: TESTE_CAD.dxf)</label>
-      <input type="file" id="dxfFile" accept=".dxf" />
-      <div class="row">
-        <div>
-          <label for="tensao">Tens&atilde;o (V)</label>
-          <input type="number" id="tensao" value="220" />
-        </div>
-        <div>
-          <label for="fatorSeg">Fator Seguran&ccedil;a</label>
-          <input type="number" id="fatorSeg" step="0.05" value="1.25" />
-        </div>
-      </div>
-      <div class="row">
-        <div>
-          <label for="fatorDemanda">Crit&eacute;rio Demanda</label>
-          <input type="number" id="fatorDemanda" step="0.05" value="0.80" />
-        </div>
-        <div>
-          <label for="potLed">Pot&ecirc;ncia LED Padr&atilde;o (W)</label>
-          <input type="number" id="potLed" step="1" value="18" />
-        </div>
-      </div>
+  <div class="clean-mode-bar" id="cleanModeBar">
+    <span>📄 <strong>Modo Folha Timbrada A4</strong> — Use <strong>Ctrl + P</strong> (ou Compartilhar &gt; Imprimir) para salvar em PDF offline.</span>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-sm" style="background:#fff; color:var(--bordo);" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.18); color:#fff;" onclick="exitCleanPrintMode()">✕ Voltar ao Consultório</button>
     </div>
+  </div>
 
-    <div class="card">
-      <h2>2. TUEs (Split 12.000 BTUs / Cargas)</h2>
-      <label for="tueAmbiente">Ambiente da TUE</label>
-      <select id="tueAmbiente">
-        <option value="">Selecione um ambiente lido...</option>
-      </select>
-      <div class="row">
-        <div>
-          <label for="tueNome">Descri&ccedil;&atilde;o</label>
-          <input type="text" id="tueNome" value="Split 12.000 BTUs" />
-        </div>
-        <div>
-          <label for="tuePot">Pot&ecirc;ncia (W)</label>
-          <input type="number" id="tuePot" value="1100" step="50" />
-        </div>
-      </div>
-      <div style="margin-top:8px;">
-        <button type="button" class="btn-secondary" id="btnAddTue" style="width:100%;">+ Adicionar TUE (Disjuntor 20 A / Piso)</button>
-      </div>
-      <div class="tue-list" id="tueList"></div>
-    </div>
-
-    <div class="card">
-      <h2>3. Exporta&ccedil;&atilde;o DXF</h2>
-      <button type="button" class="btn-primary" id="btnExportDxf">Baixar DXF El&eacute;trico Completo</button>
-      <div style="margin-top:8px;">
-        <button type="button" class="btn-warn" id="btnRecalc">Recalcular &amp; Atualizar Pr&eacute;via</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Diagn&oacute;stico da Leitura</h2>
-      <div class="log" id="diagLog">Aguardando upload do arquivo .dxf...</div>
-    </div>
-  </aside>
-
-  <main>
-    <div class="toolbar">
+  <div id="print-sheet-wrapper">
+    <div class="a4-header">
       <div>
-        <strong>Pr&eacute;via da Planta El&eacute;trica, Quadro de Cargas, Unifilar, Materiais e Legenda</strong>
-        <span class="sub" id="statusBadge"> &mdash; Nenhum arquivo carregado</span>
+        <div class="serif" style="font-size:1.55rem; font-weight:700; color:#5C1D2E;">Dra. Éryda Dutra</div>
+        <div style="font-size:0.86rem; color:#555;">Psicologia Clínica &bull; Saúde Mental da Mulher</div>
+        <div style="font-size:0.82rem; color:#6E8576; font-weight:600;" id="a4CrpText">CRP: Em registro</div>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn-secondary" id="btnZoomIn">+</button>
-        <button type="button" class="btn-secondary" id="btnZoomOut">&minus;</button>
-        <button type="button" class="btn-secondary" id="btnResetView">Ajustar Tela</button>
+      <div style="text-align:right; font-size:0.82rem; color:#555;">
+        <div id="a4DocCategory" style="font-weight:700; color:#5C1D2E; text-transform:uppercase;">Documento Clínico</div>
+        <div id="a4DateText"></div>
       </div>
     </div>
-
-    <div class="summary-grid" id="kpiGrid">
-      <div class="kpi"><div class="k-label">Pot&ecirc;ncia Instalada</div><div class="k-val" id="kpiPotInst">0 W</div></div>
-      <div class="kpi"><div class="k-label">Pot&ecirc;ncia Demandada (80%)</div><div class="k-val" id="kpiPotDem">0 W</div></div>
-      <div class="kpi"><div class="k-label">Entrada Enel-CE</div><div class="k-val" id="kpiEnel">220V &middot; 63A &middot; 2#16mm&sup2;</div></div>
-      <div class="kpi"><div class="k-label">Circuitos Gerados</div><div class="k-val" id="kpiCirc">0</div></div>
+    <div class="a4-body" id="a4BodyContent"></div>
+    <div class="a4-footer">
+      <div class="signature-line"></div>
+      <div style="font-weight:700; font-size:0.95rem; color:#2A1E21;">Éryda Dutra</div>
+      <div style="font-size:0.82rem; color:#555;" id="a4FooterCrp">Psicóloga Clínica</div>
     </div>
+  </div>
 
-    <div class="canvas-wrap">
-      <canvas id="previewCanvas"></canvas>
+  <div class="topbar-mobile">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div class="avatar-circle" style="width:40px; height:40px; border-width:2px;" onclick="document.getElementById('avatarInput').click()">
+        <img id="mobileAvatarImg" alt="Dra. Éryda Dutra" />
+      </div>
+      <div>
+        <div class="serif" style="font-weight:700; font-size:1.1rem; color:var(--bordo); line-height:1.1;">Dra. Éryda Dutra</div>
+        <div style="font-size:0.72rem; color:var(--text-muted);" id="mobileCrpBadge">Psicologia Clínica</div>
+      </div>
     </div>
-  </main>
+    <button class="btn btn-sm btn-outline" onclick="switchTab('presente')">🎁 Presente</button>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="profile-box">
+          <div class="avatar-wrapper" title="Clique para alterar a foto de perfil" onclick="document.getElementById('avatarInput').click()">
+            <div class="avatar-circle">
+              <img id="sidebarAvatarImg" alt="Dra. Éryda Dutra" />
+            </div>
+            <div class="avatar-badge">📷</div>
+          </div>
+          <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)" />
+
+          <div class="profile-name serif">Dra. Éryda Dutra</div>
+          <div class="profile-sub">Psicologia Clínica &bull; @erydastudiepsi</div>
+          <div class="profile-quote">“meu delicado ponto de vista ✨”</div>
+          <div class="crp-pill" onclick="editCrp()" title="Clique para editar seu número de CRP">
+            🪪 <span id="sidebarCrpText">Adicionar CRP</span>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <button class="nav-btn active" data-tab="agenda" onclick="switchTab('agenda')">📅 Agenda do Dia</button>
+          <button class="nav-btn" data-tab="pacientes" onclick="switchTab('pacientes')">👩🏽‍🤝‍👩🏻 Pacientes</button>
+          <button class="nav-btn" data-tab="prontuario" onclick="switchTab('prontuario')">🎙️ Prontuário & Voz</button>
+          <button class="nav-btn" data-tab="documentos" onclick="switchTab('documentos')">📄 Documentos & Modelos</button>
+          <button class="nav-btn" data-tab="backup" onclick="switchTab('backup')">🔒 Backup & LGPD</button>
+          <button class="nav-btn" data-tab="presente" onclick="switchTab('presente')">🎀 Confraternização</button>
+        </nav>
+      </div>
+
+      <div class="lgpd-badge">
+        <strong>🛡️ Sigilo Total (LGPD)</strong><br />
+        Todos os prontuários e registros ficam salvos apenas neste aparelho. Nenhum dado vai para servidores externos.
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <!-- ABA 1: AGENDA DO DIA -->
+      <section id="tab-agenda" class="tab-section active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">
+              <svg class="bow-icon" width="28" height="28" viewBox="0 0 36 36" fill="none">
+                <path d="M18 18C13 11 5 10 5 16C5 21 12 20 18 18Z" fill="#5C1D2E"/>
+                <path d="M18 18C23 11 31 10 31 16C31 21 24 20 18 18Z" fill="#5C1D2E"/>
+                <path d="M18 18L11 29L15 28L18 20L21 28L25 29L18 18Z" fill="#7A273D"/>
+                <circle cx="18" cy="18" r="3" fill="#B68D40"/>
+              </svg>
+              Bom dia, Dra. Éryda!
+            </h1>
+            <p class="page-desc" id="todayDateLabel">Organização diária dos seus atendimentos clínicos.</p>
+          </div>
+          <button class="btn btn-primary" onclick="switchTab('prontuario')">🎙️ Iniciar Sessão com Voz</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="stat-card">
+            <div class="stat-label">Pacientes Ativos</div>
+            <div class="stat-value" id="statPatients">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Sessões Agendadas</div>
+            <div class="stat-value" id="statAppointments">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Evoluções Registradas</div>
+            <div class="stat-value" id="statNotes">0</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:14px;">Novo Agendamento</h3>
+            <form onsubmit="addAppointment(event)">
+              <div class="form-group">
+                <label>Paciente</label>
+                <select id="agendaPatientSelect" required></select>
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group">
+                  <label>Data</label>
+                  <input type="date" id="agendaDate" required />
+                </div>
+                <div class="form-group">
+                  <label>Horário</label>
+                  <input type="time" id="agendaTime" value="14:00" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Modalidade</label>
+                <select id="agendaMode">
+                  <option value="Presencial">Presencial</option>
+                  <option value="Online">Online (Telepsicologia)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">+ Agendar Horário</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:14px;">Próximos Atendimentos</h3>
+            <div id="appointmentsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 2: PACIENTES -->
+      <section id="tab-pacientes" class="tab-section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Pacientes</h1>
+            <p class="page-desc">Cadastro clínico individual e acesso rápido aos prontuários.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:14px;">Cadastrar Paciente</h3>
+            <form onsubmit="addPatient(event)">
+              <div class="form-group">
+                <label>Nome Completo *</label>
+                <input type="text" id="patName" placeholder="Ex.: Mariana Albuquerque" required />
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group">
+                  <label>Idade</label>
+                  <input type="number" id="patAge" placeholder="Ex.: 27" />
+                </div>
+                <div class="form-group">
+                  <label>WhatsApp / Contato</label>
+                  <input type="text" id="patPhone" placeholder="(88) 99999-0000" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Área / Demanda Principal</label>
+                <select id="patFocus">
+                  <option value="Saúde Mental da Mulher & Autoestima">Saúde Mental da Mulher & Autoestima</option>
+                  <option value="Ansiedade & Regulação Emocional">Ansiedade & Regulação Emocional</option>
+                  <option value="Autoconhecimento & Identidade">Autoconhecimento & Identidade</option>
+                  <option value="Relações Familiares & Rede de Apoio">Relações Familiares & Rede de Apoio</option>
+                  <option value="Carreira & Transições de Vida">Carreira & Transições de Vida</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Observações Iniciais / Queixa</label>
+                <textarea id="patNotes" style="min-height:80px;" placeholder="Resumo inicial da demanda trazida na triagem..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Salvar Paciente</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+              <h3 style="font-size:1.35rem; color:var(--bordo);">Lista de Pacientes</h3>
+              <input type="text" id="searchPatientInput" placeholder="Buscar por nome..." style="max-width:200px; padding:7px 11px;" oninput="renderPatients()" />
+            </div>
+            <div id="patientsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 3: PRONTUÁRIO & VOZ -->
+      <section id="tab-prontuario" class="tab-section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Prontuário & Transcrição por Voz</h1>
+            <p class="page-desc">Registre a sessão ditando ao vivo ou escrevendo suas evoluções clínicas.</p>
+          </div>
+          <button class="btn btn-outline" onclick="printCurrentRecord()">🖨️ Imprimir / Salvar Prontuário em PDF</button>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Paciente em Atendimento</label>
+              <select id="recordPatientSelect" onchange="renderPatientHistory()"></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Data da Sessão</label>
+              <input type="date" id="sessionDateInput" />
+            </div>
+          </div>
+
+          <div class="voice-panel">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span id="recIndicator" style="display:none;"><span class="recording-dot"></span></span>
+                <strong style="color:var(--bordo); font-size:0.92rem;">Assistente de Voz da Sessão</strong>
+              </div>
+              <span id="speakerStatusPill" class="speaker-pill speaker-psi">🎙️ Falante ativo: Dra. Éryda</span>
+            </div>
+
+            <div class="voice-controls">
+              <button type="button" id="toggleVoiceBtn" class="btn btn-primary" onclick="toggleVoiceRecording()">
+                🎙️ Iniciar Gravação e Transcrição
+              </button>
+              <button type="button" class="btn btn-sage" onclick="switchSpeaker()">
+                🔄 Alternar Falante (Dra. Éryda ↔ Paciente)
+              </button>
+              <button type="button" class="btn btn-outline" onclick="insertPostSessionSummary()">
+                📝 Modo Resumo Pós-Sessão
+              </button>
+            </div>
+
+            <div style="font-size:0.76rem; color:var(--text-muted); margin-top:8px;">
+              💡 Dica: Durante a gravação, toque em <strong>Alternar Falante</strong> (ou aperte a tecla <strong>Tab</strong> dentro do texto) para mudar automaticamente entre <em>[Dra. Éryda]</em> e <em>[Paciente]</em>.
+            </div>
+
+            <div id="interimTranscript" class="interim-box">Ouvindo...</div>
+          </div>
+
+          <div class="form-group">
+            <label>Registro / Transcrição da Sessão</label>
+            <textarea id="sessionText" style="min-height:190px;" placeholder="Clique em 'Iniciar Gravação e Transcrição' para ditar em tempo real ou digite aqui as anotações da sessão..." onkeydown="handleSessionKeydown(event)"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Intervenções Realizadas & Plano Terapêutico (Opcional)</label>
+            <input type="text" id="sessionPlan" placeholder="Ex.: Escuta acolhedora, psicoeducação sobre limites e exercício de registro emocional." />
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
+            <button type="button" class="btn btn-outline" onclick="clearSessionEditor()">Limpar Campo</button>
+            <button type="button" class="btn btn-primary" onclick="saveSessionNote()">💾 Salvar Evolução no Prontuário</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:14px;">Histórico de Evoluções do Paciente</h3>
+          <div id="patientHistoryList"></div>
+        </div>
+      </section>
+
+      <!-- ABA 4: DOCUMENTOS & MODELOS -->
+      <section id="tab-documentos" class="tab-section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Documentos & Modelos Clínicos</h1>
+            <p class="page-desc">Modelos prontos (Resolução CFP nº 06/2019) preenchidos automaticamente para impressão ou PDF.</p>
+          </div>
+          <button class="btn btn-primary" onclick="printCustomDocument()">🖨️ Imprimir / Salvar Documento em PDF</button>
+        </div>
+
+        <div class="card">
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Tipo de Documento</label>
+              <select id="docTemplateSelect" onchange="loadDocumentTemplate()">
+                <option value="declaracao">Declaração de Comparecimento</option>
+                <option value="atestado">Atestado Psicológico</option>
+                <option value="relatorio">Relatório / Encaminhamento Psicológico</option>
+                <option value="contrato">Contrato Terapêutico & Sigilo (LGPD)</option>
+                <option value="recibo">Recibo de Atendimento Psicológico</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Selecionar Paciente</label>
+              <select id="docPatientSelect" onchange="loadDocumentTemplate()"></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Horário / Valor / Detalhe Extra</label>
+              <input type="text" id="docExtraDetail" value="14h00 às 14h50" oninput="loadDocumentTemplate()" placeholder="Ex.: 14h00 às 14h50 ou R$ 150,00" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Texto do Documento (edite livremente antes de gerar o PDF)</label>
+            <textarea id="docEditorArea" style="min-height:280px; line-height:1.7;"></textarea>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" class="btn btn-outline" onclick="loadDocumentTemplate()">↻ Restaurar Modelo Padrão</button>
+            <button type="button" class="btn btn-primary" onclick="printCustomDocument()">🖨️ Gerar Folha Timbrada / PDF</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 5: BACKUP & LGPD -->
+      <section id="tab-backup" class="tab-section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Backup & Privacidade (LGPD)</h1>
+            <p class="page-desc">Controle total sobre os dados armazenados localmente neste dispositivo.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:10px;">Exportar Cópia de Segurança</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">
+              Como seus prontuários ficam salvos exclusivamente na memória interna deste navegador (garantindo sigilo absoluto sem servidores externos), recomendamos baixar um arquivo de backup periodicamente ou sempre que quiser transferir seus dados para outro aparelho.
+            </p>
+            <button class="btn btn-primary" onclick="exportBackup()">⬇️ Baixar Backup Seguro (.json)</button>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:10px;">Restaurar Backup</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">
+              Selecione um arquivo <strong>.json</strong> exportado anteriormente para restaurar sua lista de pacientes, agenda e evoluções clínicas neste dispositivo.
+            </p>
+            <input type="file" id="importFileInput" accept=".json" style="margin-bottom:12px;" />
+            <button class="btn btn-sage" onclick="importBackup()">⬆️ Restaurar Dados do Arquivo</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 6: CARTA DE CONFRATERNIZAÇÃO -->
+      <section id="tab-presente" class="tab-section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Um Presente para Você</h1>
+            <p class="page-desc">Confraternização &bull; Amigo Artesanal</p>
+          </div>
+        </div>
+
+        <div class="gift-card">
+          <div style="text-align:center; margin-bottom:18px;">
+            <svg width="46" height="46" viewBox="0 0 36 36" fill="none">
+              <path d="M18 18C13 11 5 10 5 16C5 21 12 20 18 18Z" fill="#5C1D2E"/>
+              <path d="M18 18C23 11 31 10 31 16C31 21 24 20 18 18Z" fill="#5C1D2E"/>
+              <path d="M18 18L11 29L15 28L18 20L21 28L25 29L18 18Z" fill="#7A273D"/>
+              <circle cx="18" cy="18" r="3" fill="#B68D40"/>
+            </svg>
+            <h2 class="serif" style="font-size:1.85rem; color:var(--bordo); margin-top:6px;">Para a Psicóloga Éryda Dutra</h2>
+          </div>
+
+          <div id="giftMessageDisplay" style="font-size:0.98rem; line-height:1.75; color:var(--text-main); white-space:pre-line;">Oi, Éryda!
+
+No nosso amigo artesanal, quis preparar algo diferente e que tivesse a ver com esse momento tão especial que você está vivendo na Psicologia.
+
+Criei esse espaço pensando na sua rotina de atendimentos — com as cores que você gosta e tudo funcionando de forma simples e privada direto no seu aparelho, para organizar seus pacientes, registrar sessões por voz e emitir seus documentos quando precisar.
+
+Desejo muito sucesso, realizações e leveza nessa nova etapa profissional. Que seja uma linda jornada!
+
+Com carinho,
+Sâmia ✨</div>
+
+          <div style="margin-top:22px; padding-top:16px; border-top:1px dashed var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <span style="font-size:0.8rem; color:var(--text-muted);">📱 Dica: No iPhone/iPad ou Android, toque em <strong>Compartilhar &gt; Adicionar à Tela de Início</strong> para usar como app.</span>
+            <button class="btn btn-sm btn-outline" onclick="editGiftMessage()">✏️ Editar Mensagem</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="active" data-tab="agenda" onclick="switchTab('agenda')">📅<span>Agenda</span></button>
+    <button data-tab="pacientes" onclick="switchTab('pacientes')">👩🏽‍🤝‍👩🏻<span>Pacientes</span></button>
+    <button data-tab="prontuario" onclick="switchTab('prontuario')">🎙️<span>Prontuário</span></button>
+    <button data-tab="documentos" onclick="switchTab('documentos')">📄<span>Modelos</span></button>
+    <button data-tab="backup" onclick="switchTab('backup')">🔒<span>Backup</span></button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
 
   <script>
-    const state = {
-      rawDxf: null,
-      arch: {
-        paredes: [],
-        aberturas: [],
-        ambientes: [],
-        nomes: [],
-        coberta: [],
-        quadroRef: null
-      },
-      tues: [],
-      projeto: null,
-      view: { scale: 28, panX: 60, panY: 500, isDragging: false, lastX: 0, lastY: 0 }
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+        <rect width="200" height="200" fill="#F7ECEF"/>
+        <circle cx="100" cy="100" r="96" fill="#FAF6F0" stroke="#5C1D2E" stroke-width="4"/>
+        <path d="M52 88 C48 135, 45 170, 56 195 L144 195 C155 170, 152 135, 148 88 C146 52, 126 36, 100 36 C74 36, 54 52, 52 88 Z" fill="#231715"/>
+        <path d="M84 114 L84 142 L116 142 L116 114 Z" fill="#E8B89A"/>
+        <path d="M68 142 L132 142 L145 198 L55 198 Z" fill="#FFFFFF"/>
+        <path d="M44 162 C52 144, 70 140, 82 140 L100 176 L118 140 C130 140, 148 144, 156 162 L166 200 L34 200 Z" fill="#5C1D2E"/>
+        <path d="M82 140 L100 176 L91 182 L74 146 Z" fill="#471422"/>
+        <path d="M118 140 L100 176 L109 182 L126 146 Z" fill="#471422"/>
+        <path d="M85 135 Q100 148 115 135" stroke="#B68D40" stroke-width="2.2" fill="none"/>
+        <circle cx="100" cy="143" r="3" fill="#B68D40"/>
+        <ellipse cx="100" cy="88" rx="31" ry="37" fill="#F1C5A8"/>
+        <path d="M100 38 C76 40, 66 64, 66 96 C70 76, 78 58, 100 48 Z" fill="#231715"/>
+        <path d="M100 38 C124 40, 134 64, 134 96 C130 76, 122 58, 100 48 Z" fill="#231715"/>
+        <path d="M79 77 Q87 73 94 77" stroke="#231715" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M106 77 Q113 73 121 77" stroke="#231715" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <circle cx="87" cy="84" r="3.2" fill="#231715"/>
+        <circle cx="113" cy="84" r="3.2" fill="#231715"/>
+        <path d="M88 101 Q100 113 112 101 Z" fill="#FFFFFF"/>
+        <path d="M88 101 Q100 113 112 101" stroke="#A84A5C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+    `);
+
+    const STORAGE_KEY = 'consultorio_eryda_dutra_v4';
+
+    let appState = {
+      crp: '',
+      avatar: DEFAULT_AVATAR,
+      giftMessage: '',
+      patients: [
+        {
+          id: 'p1',
+          name: 'Camila Vasconcelos (Exemplo)',
+          age: '29',
+          phone: '(88) 99812-3456',
+          focus: 'Saúde Mental da Mulher & Autoestima',
+          notes: 'Paciente de demonstração. Você pode editar, excluir ou cadastrar seus pacientes reais na aba Pacientes.',
+          sessions: [
+            {
+              id: 's1',
+              date: new Date().toISOString().split('T')[0],
+              text: '[Dra. Éryda]: Como você tem se sentido em relação às demandas desta semana?\n[Paciente]: Tenho conseguido estabelecer limites mais claros no trabalho e me sentido menos sobrecarregada.',
+              plan: 'Reforço de estratégias de autocuidado e manutenção do diário emocional.'
+            }
+          ]
+        }
+      ],
+      appointments: [
+        {
+          id: 'a1',
+          patientId: 'p1',
+          date: new Date().toISOString().split('T')[0],
+          time: '15:00',
+          mode: 'Online',
+          status: 'Confirmada'
+        }
+      ]
     };
 
-    const logEl = document.getElementById("diagLog");
-    function log(msg) {
-      const time = new Date().toLocaleTimeString("pt-BR");
-      logEl.textContent += `[${time}] ${msg}\n`;
-      logEl.scrollTop = logEl.scrollHeight;
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Erro ao ler armazenamento local:', e);
+      }
     }
 
-    function parseDxfAscii(text) {
-      const lines = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
-      const pairs = [];
-      for (let i = 0; i + 1 < lines.length; i += 2) {
-        const code = parseInt(lines[i].trim(), 10);
-        const val = lines[i + 1];
-        if (!Number.isNaN(code)) pairs.push([code, val]);
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Aviso: limite de armazenamento do navegador atingido.');
       }
-
-      let inEntities = false;
-      const entities = [];
-      let current = null;
-      let polyVertices = [];
-      let inVertex = false;
-      let curVertex = null;
-
-      for (const [code, rawVal] of pairs) {
-        const val = rawVal.trim();
-        if (code === 0 && val === "SECTION") continue;
-        if (code === 2 && val === "ENTITIES") { inEntities = true; continue; }
-        if (code === 0 && val === "ENDSEC" && inEntities) {
-          if (current) {
-            if (current.type === "POLYLINE" && polyVertices.length) current.vertices = polyVertices;
-            entities.push(current);
-          }
-          break;
-        }
-        if (!inEntities) continue;
-
-        if (code === 0) {
-          if (current) {
-            if (current.type === "POLYLINE" && polyVertices.length) current.vertices = polyVertices;
-            entities.push(current);
-          }
-          current = { type: val, layer: "0", vertices: [] };
-          polyVertices = [];
-          inVertex = false;
-          curVertex = null;
-          continue;
-        }
-        if (!current) continue;
-
-        if (current.type === "POLYLINE") {
-          if (val === "VERTEX" && code === 0) {
-            if (curVertex) polyVertices.push(curVertex);
-            inVertex = true;
-            curVertex = { x: 0, y: 0 };
-            continue;
-          }
-          if (val === "SEQEND" && code === 0) {
-            if (curVertex) polyVertices.push(curVertex);
-            inVertex = false;
-            curVertex = null;
-            continue;
-          }
-          if (inVertex && curVertex) {
-            if (code === 10) curVertex.x = parseFloat(val) || 0;
-            if (code === 20) curVertex.y = parseFloat(val) || 0;
-          } else {
-            if (code === 8) current.layer = val;
-            if (code === 70) current.flags = parseInt(val, 10) || 0;
-          }
-          continue;
-        }
-
-        if (code === 8) current.layer = val;
-        if (code === 10) {
-          if (current.type === "LWPOLYLINE") {
-            current.vertices.push({ x: parseFloat(val) || 0, y: 0 });
-          } else {
-            current.x1 = parseFloat(val) || 0;
-          }
-        }
-        if (code === 20) {
-          if (current.type === "LWPOLYLINE" && current.vertices.length > 0) {
-            current.vertices[current.vertices.length - 1].y = parseFloat(val) || 0;
-          } else {
-            current.y1 = parseFloat(val) || 0;
-          }
-        }
-        if (code === 11) current.x2 = parseFloat(val) || 0;
-        if (code === 21) current.y2 = parseFloat(val) || 0;
-        if (code === 40) current.r = parseFloat(val) || 0;
-        if (code === 50) current.startAngle = parseFloat(val) || 0;
-        if (code === 51) current.endAngle = parseFloat(val) || 0;
-        if (code === 70) current.flags = parseInt(val, 10) || 0;
-        if (code === 1 || code === 3) {
-          current.text = (current.text || "") + rawVal.replace(/\\P/g, " ").trim();
-        }
-      }
-
-      return entities;
+      refreshUI();
     }
 
-    function polygonAreaAndCentroid(pts) {
-      let area2 = 0, cx = 0, cy = 0, perim = 0;
-      const n = pts.length;
-      for (let i = 0; i < n; i++) {
-        const a = pts[i];
-        const b = pts[(i + 1) % n];
-        const cross = a.x * b.y - b.x * a.y;
-        area2 += cross;
-        cx += (a.x + b.x) * cross;
-        cy += (a.y + b.y) * cross;
-        perim += Math.hypot(b.x - a.x, b.y - a.y);
-      }
-      const area = Math.abs(area2) * 0.5;
-      if (Math.abs(area2) < 1e-6) {
-        const sx = pts.reduce((s, p) => s + p.x, 0) / Math.max(1, n);
-        const sy = pts.reduce((s, p) => s + p.y, 0) / Math.max(1, n);
-        return { area, perimetro: perim, centroide: { x: sx, y: sy } };
-      }
-      return {
-        area,
-        perimetro: perim,
-        centroide: { x: cx / (3 * area2), y: cy / (3 * area2) }
-      };
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
     }
 
-    function pointInPolygon(pt, pts) {
-      let inside = false;
-      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-        const xi = pts[i].x, yi = pts[i].y;
-        const xj = pts[j].x, yj = pts[j].y;
-        const intersect = ((yi > pt.y) !== (yj > pt.y)) &&
-          (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 1e-9) + xi);
-        if (intersect) inside = !inside;
-      }
-      return inside;
-    }
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
 
-    function classifyRoom(nomeRaw) {
-      const n = (nomeRaw || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      if (n.includes("cozinha") || n.includes("copa") || n.includes("servico") || n.includes("lavanderia") || n.includes("gourmet")) {
-        return "MOLHADA_SERVICO";
-      }
-      if (n.includes("banheiro") || n.includes("bwc") || n.includes("wc") || n.includes("lavabo")) {
-        return "BANHEIRO";
-      }
-      if (n.includes("garagem") || n.includes("alpendre") || n.includes("varanda") || n.includes("externa")) {
-        return "EXTERNA_APOIO";
-      }
-      return "SECA";
-    }
-
-    function buildArchitecture(entities) {
-      const arch = {
-        paredes: [],
-        aberturas: [],
-        ambientes: [],
-        nomes: [],
-        coberta: [],
-        quadroRef: null
-      };
-
-      const layersFound = new Set(entities.map(e => e.layer));
-      log(`Entidades lidas: ${entities.length} | Layers: ${[...layersFound].join(", ")}`);
-
-      for (const ent of entities) {
-        const layerUp = (ent.layer || "").toUpperCase();
-
-        if (ent.type === "LINE") {
-          const seg = { x1: ent.x1, y1: ent.y1, x2: ent.x2, y2: ent.y2, layer: ent.layer };
-          if (layerUp.includes("PAREDE") || layerUp.includes("ALVENARIA")) arch.paredes.push(seg);
-          else if (layerUp.includes("ABERT") || layerUp.includes("ESQUADR") || layerUp.includes("PORTA") || layerUp.includes("JANELA")) arch.aberturas.push(seg);
-          else if (layerUp.includes("COBERT")) arch.coberta.push(seg);
-          else arch.paredes.push(seg);
-        }
-
-        if (ent.type === "ARC" || ent.type === "CIRCLE") {
-          if (layerUp.includes("ABERT") || layerUp.includes("ESQUADR") || layerUp.includes("PORTA")) {
-            arch.aberturas.push(ent);
-          } else {
-            arch.paredes.push(ent);
-          }
-        }
-
-        if (ent.type === "LWPOLYLINE" || ent.type === "POLYLINE") {
-          const pts = ent.vertices || [];
-          if (pts.length < 2) continue;
-
-          if (layerUp.includes("AMBIENT")) {
-            const geom = polygonAreaAndCentroid(pts);
-            arch.ambientes.push({
-              id: `AMB_${arch.ambientes.length + 1}`,
-              nome: `Ambiente ${arch.ambientes.length + 1}`,
-              pts,
-              ...geom,
-              tipo: "SECA"
-            });
-          } else if (layerUp.includes("COBERT")) {
-            for (let i = 0; i < pts.length - 1; i++) {
-              arch.coberta.push({ x1: pts[i].x, y1: pts[i].y, x2: pts[i + 1].x, y2: pts[i + 1].y });
-            }
-            if ((ent.flags & 1) && pts.length > 2) {
-              arch.coberta.push({ x1: pts[pts.length - 1].x, y1: pts[pts.length - 1].y, x2: pts[0].x, y2: pts[0].y });
-            }
-          } else if (layerUp.includes("QUADRO")) {
-            const geom = polygonAreaAndCentroid(pts);
-            arch.quadroRef = { x: geom.centroide.x, y: geom.centroide.y };
-          } else if (layerUp.includes("ABERT") || layerUp.includes("ESQUADR")) {
-            for (let i = 0; i < pts.length - 1; i++) {
-              arch.aberturas.push({ x1: pts[i].x, y1: pts[i].y, x2: pts[i + 1].x, y2: pts[i + 1].y });
-            }
-          } else {
-            for (let i = 0; i < pts.length - 1; i++) {
-              arch.paredes.push({ x1: pts[i].x, y1: pts[i].y, x2: pts[i + 1].x, y2: pts[i + 1].y });
-            }
-            if ((ent.flags & 1) && pts.length > 2) {
-              arch.paredes.push({ x1: pts[pts.length - 1].x, y1: pts[pts.length - 1].y, x2: pts[0].x, y2: pts[0].y });
-            }
-          }
-        }
-
-        if (ent.type === "TEXT" || ent.type === "MTEXT") {
-          const txt = (ent.text || "").trim();
-          if (!txt) continue;
-          const pos = { x: ent.x1 || 0, y: ent.y1 || 0, text: txt, layer: ent.layer };
-          if (layerUp.includes("QUADRO") || txt.toUpperCase().includes("QD")) {
-            arch.quadroRef = { x: pos.x, y: pos.y };
-          } else if (layerUp.includes("NOME") || layerUp.includes("AMBIENT") || layerUp.includes("TEXT")) {
-            arch.nomes.push(pos);
-          }
-        }
-      }
-
-      for (const amb of arch.ambientes) {
-        const match = arch.nomes.find(n => pointInPolygon(n, amb.pts));
-        if (match) amb.nome = match.text;
-        amb.tipo = classifyRoom(amb.nome);
-      }
-
-      if (arch.ambientes.length === 0 && arch.nomes.length > 0) {
-        arch.nomes.forEach((n, idx) => {
-          const box = [
-            { x: n.x - 1.5, y: n.y - 1.5 },
-            { x: n.x + 1.5, y: n.y - 1.5 },
-            { x: n.x + 1.5, y: n.y + 1.5 },
-            { x: n.x - 1.5, y: n.y + 1.5 }
-          ];
-          const geom = polygonAreaAndCentroid(box);
-          arch.ambientes.push({
-            id: `AMB_${idx + 1}`,
-            nome: n.text,
-            pts: box,
-            area: 9.0,
-            perimetro: 12.0,
-            centroide: { x: n.x, y: n.y },
-            tipo: classifyRoom(n.text)
-          });
-        });
-      }
-
-      if (arch.ambientes.length === 0) {
-        const demoRooms = [
-          { nome: "Sala de Estar", x: 0.5, y: 0.5, w: 4.5, h: 4.0 },
-          { nome: "Cozinha", x: 5.0, y: 0.5, w: 3.5, h: 4.0 },
-          { nome: "Quarto 1", x: 0.5, y: 4.5, w: 4.0, h: 3.5 },
-          { nome: "Garagem", x: 4.5, y: 4.5, w: 4.0, h: 3.5 }
-        ];
-        demoRooms.forEach((r, idx) => {
-          const pts = [
-            { x: r.x, y: r.y },
-            { x: r.x + r.w, y: r.y },
-            { x: r.x + r.w, y: r.y + r.h },
-            { x: r.x, y: r.y + r.h }
-          ];
-          const geom = polygonAreaAndCentroid(pts);
-          arch.ambientes.push({
-            id: `DEMO_${idx + 1}`,
-            nome: r.nome,
-            pts,
-            ...geom,
-            tipo: classifyRoom(r.nome)
-          });
-          arch.paredes.push(
-            { x1: r.x, y1: r.y, x2: r.x + r.w, y2: r.y },
-            { x1: r.x + r.w, y1: r.y, x2: r.x + r.w, y2: r.y + r.h },
-            { x1: r.x + r.w, y1: r.y + r.h, x2: r.x, y2: r.y + r.h },
-            { x1: r.x, y1: r.y + r.h, x2: r.x, y2: r.y }
-          );
-        });
-        log("Aviso: nenhum ambiente em ARQ_AMBIENTES encontrado; exibindo base de referencia.");
-      }
-
-      if (!arch.quadroRef) {
-        const first = arch.ambientes[0].centroide;
-        arch.quadroRef = { x: first.x + 1.2, y: first.y + 1.2 };
-      }
-
-      log(`Ambientes identificados: ${arch.ambientes.map(a => `${a.nome} (${a.area.toFixed(1)}m2)`).join(", ")}`);
-      return arch;
-    }
-
-    function calcIluminacaoVaNbr5410(area) {
-      if (area <= 6) return 100;
-      const extra = Math.floor((area - 6) / 4);
-      return 100 + extra * 60;
-    }
-
-    function nearOpening(pt, aberturas, raio = 0.65) {
-      return aberturas.some(ab => {
-        if (typeof ab.x1 === "number") {
-          const mx = (ab.x1 + ab.x2) * 0.5;
-          const my = (ab.y1 + ab.y2) * 0.5;
-          return Math.hypot(pt.x - mx, pt.y - my) < raio;
-        }
-        if (typeof ab.x === "number") {
-          return Math.hypot(pt.x - ab.x, pt.y - ab.y) < raio;
-        }
-        return false;
-      });
-    }
-
-    function calcularProjetoEletrico() {
-      const tensao = parseFloat(document.getElementById("tensao").value) || 220;
-      const fatorSeg = parseFloat(document.getElementById("fatorSeg").value) || 1.25;
-      const fatorDemanda = parseFloat(document.getElementById("fatorDemanda").value) || 0.80;
-      const potLedDefault = parseFloat(document.getElementById("potLed").value) || 18;
-
-      const arch = state.arch;
-      const luminarias = [];
-      const interruptores = [];
-      const tomadas = [];
-      const eletrodutosTeto = [];
-      const eletrodutosPiso = [];
-
-      const qd = { ...arch.quadroRef, label: "QD1" };
-
-      let potIlumTotalW = 0;
-      let potIlumNbrVa = 0;
-
-      arch.ambientes.forEach((amb, idx) => {
-        const vaNbr = calcIluminacaoVaNbr5410(amb.area);
-        potIlumNbrVa += vaNbr;
-        const ledW = potLedDefault;
-        potIlumTotalW += ledW;
-
-        luminarias.push({
-          id: `L${idx + 1}`,
-          circuito: "C1",
-          x: amb.centroide.x,
-          y: amb.centroide.y,
-          potenciaW: ledW,
-          vaNbr,
-          ambiente: amb.nome,
-          comando: `c${idx + 1}`
-        });
-
-        const p0 = amb.pts[0];
-        const p1 = amb.pts[1] || p0;
-        let ix = p0.x + (p1.x - p0.x) * 0.25;
-        let iy = p0.y + (p1.y - p0.y) * 0.25 + 0.2;
-        if (nearOpening({ x: ix, y: iy }, arch.aberturas, 0.75)) {
-          ix = amb.centroide.x + 0.8;
-          iy = amb.centroide.y - 0.8;
-        }
-
-        interruptores.push({
-          id: `I${idx + 1}`,
-          circuito: "C1",
-          comando: `c${idx + 1}`,
-          tipo: "SIMPLES",
-          x: ix,
-          y: iy,
-          ambiente: amb.nome
-        });
-
-        eletrodutosTeto.push({
-          from: { x: qd.x, y: qd.y },
-          to: { x: amb.centroide.x, y: amb.centroide.y },
-          circuito: "C1",
-          condutores: "2#2,5",
-          diametro: '3/4"'
-        });
-        eletrodutosTeto.push({
-          from: { x: amb.centroide.x, y: amb.centroide.y },
-          to: { x: ix, y: iy },
-          circuito: "C1",
-          condutores: "R#2,5",
-          diametro: '3/4"'
-        });
+      document.querySelectorAll('.nav-btn, .bottom-nav button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
       });
 
-      let potTugsW = 0;
-      let tugCounter = 1;
-
-      arch.ambientes.forEach((amb) => {
-        const isMolhada = amb.tipo === "MOLHADA_SERVICO";
-        const isBanheiro = amb.tipo === "BANHEIRO";
-        const isExterna = amb.tipo === "EXTERNA_APOIO";
-
-        let qtdTugs = 1;
-        if (isMolhada) qtdTugs = Math.max(2, Math.ceil(amb.perimetro / 3.5));
-        else if (isBanheiro || isExterna) qtdTugs = 1;
-        else qtdTugs = Math.max(1, Math.ceil(amb.perimetro / 5.0));
-
-        const n = amb.pts.length;
-        for (let k = 0; k < qtdTugs; k++) {
-          const a = amb.pts[k % n];
-          const b = amb.pts[(k + 1) % n];
-          const t = (k + 0.5) / qtdTugs;
-          let tx = a.x + (b.x - a.x) * t;
-          let ty = a.y + (b.y - a.y) * t;
-
-          tx += (amb.centroide.x - tx) * 0.12;
-          ty += (amb.centroide.y - ty) * 0.12;
-          if (nearOpening({ x: tx, y: ty }, arch.aberturas, 0.55)) {
-            tx = (a.x + amb.centroide.x) * 0.5;
-            ty = (a.y + amb.centroide.y) * 0.5;
-          }
-
-          let potW = 300;
-          let altura = "BAIXA";
-          if (isMolhada) {
-            potW = k < 3 ? 600 : 300;
-            altura = k < 2 ? "MEDIA" : "BAIXA";
-          } else if (isBanheiro) {
-            potW = 600;
-            altura = "MEDIA";
-          } else {
-            potW = 300;
-            altura = "BAIXA";
-          }
-
-          potTugsW += potW;
-          const circTug = isMolhada ? "C2" : "C3";
-
-          tomadas.push({
-            id: `TUG${tugCounter++}`,
-            circuito: circTug,
-            categoria: "TUG",
-            altura,
-            potenciaW: potW,
-            x: tx,
-            y: ty,
-            ambiente: amb.nome
-          });
-
-          eletrodutosTeto.push({
-            from: { x: qd.x, y: qd.y },
-            to: { x: tx, y: ty },
-            circuito: circTug,
-            condutores: "2#2,5+T#2,5",
-            diametro: '3/4"'
-          });
-        }
-      });
-
-      let potTuesW = 0;
-      const circuitos = [
-        { codigo: "C1", descricao: "Iluminacao LED (Geral)", tipo: "ILUM", potW: potIlumTotalW, disjA: 16, caboMm2: 2.5, via: "TETO" },
-        { codigo: "C2", descricao: "TUGs Cozinha / Servico / WC", tipo: "TUG", potW: 0, disjA: 20, caboMm2: 2.5, via: "TETO" },
-        { codigo: "C3", descricao: "TUGs Salas / Quartos / Geral", tipo: "TUG", potW: 0, disjA: 20, caboMm2: 2.5, via: "TETO" }
-      ];
-
-      tomadas.forEach(t => {
-        const c = circuitos.find(x => x.codigo === t.circuito);
-        if (c) c.potW += t.potenciaW;
-      });
-
-      state.tues.forEach((tue, idx) => {
-        const amb = arch.ambientes.find(a => a.nome === tue.ambienteNome) || arch.ambientes[0];
-        const x = tue.x ?? (amb ? amb.centroide.x + 0.9 : qd.x + 1.5);
-        const y = tue.y ?? (amb ? amb.centroide.y + 0.9 : qd.y + 1.5);
-        const potW = parseFloat(tue.potencia) || 1100;
-        potTuesW += potW;
-
-        const codCirc = `C${circuitos.length + 1}`;
-        const correnteNominal = potW / tensao;
-        const correnteSeg = correnteNominal * fatorSeg;
-        const disjA = Math.max(20, Math.ceil(correnteSeg / 5) * 5);
-
-        circuitos.push({
-          codigo: codCirc,
-          descricao: `TUE - ${tue.nome} (${tue.ambienteNome || "Geral"})`,
-          tipo: "TUE",
-          potW,
-          disjA,
-          caboMm2: 2.5,
-          via: "PISO"
-        });
-
-        tomadas.push({
-          id: `TUE${idx + 1}`,
-          circuito: codCirc,
-          categoria: "TUE",
-          altura: "ALTA",
-          potenciaW: potW,
-          x,
-          y,
-          ambiente: tue.ambienteNome || "Geral",
-          nomeTue: tue.nome
-        });
-
-        const offsetSaida = (idx + 1) * 0.14;
-        const joelhoX = qd.x + 0.45 + offsetSaida;
-
-        eletrodutosPiso.push({
-          circuito: codCirc,
-          pts: [
-            { x: qd.x, y: qd.y },
-            { x: joelhoX, y: qd.y },
-            { x: joelhoX, y: y },
-            { x, y }
-          ],
-          condutores: "2#2,5+T#2,5",
-          diametro: '3/4"'
-        });
-      });
-
-      const potInstaladaW = potIlumTotalW + potTugsW + potTuesW;
-      const potDemandadaW = potInstaladaW * fatorDemanda;
-      const correnteDemandaA = potDemandadaW / tensao;
-      const enquadraMono15kW = potDemandadaW <= 15000;
-      const disjGeralA = 63;
-      const alimentadorStr = enquadraMono15kW
-        ? '2#16 mm2 + T#16 mm2 (1") - Enel-CE 220V Mono'
-        : 'Consultar enquadramento / carga acima do limite mono';
-
-      state.projeto = {
-        tensao,
-        fatorSeg,
-        fatorDemanda,
-        potIlumTotalW,
-        potIlumNbrVa,
-        potTugsW,
-        potTuesW,
-        potInstaladaW,
-        potDemandadaW,
-        correnteDemandaA,
-        enquadraMono15kW,
-        disjGeralA,
-        alimentadorStr,
-        qd,
-        luminarias,
-        interruptores,
-        tomadas,
-        eletrodutosTeto,
-        eletrodutosPiso,
-        circuitos
-      };
-
-      document.getElementById("kpiPotInst").textContent = `${potInstaladaW.toFixed(0)} W`;
-      document.getElementById("kpiPotDem").textContent = `${potDemandadaW.toFixed(0)} W`;
-      document.getElementById("kpiEnel").textContent = enquadraMono15kW
-        ? `220V · ${disjGeralA}A · 2#16mm²`
-        : `Acima de 15kW (${(potDemandadaW / 1000).toFixed(1)}kW)`;
-      document.getElementById("kpiCirc").textContent = `${circuitos.length} circuitos`;
-
-      drawPreview();
+      if (tabId === 'documentos') loadDocumentTemplate();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    const canvas = document.getElementById("previewCanvas");
-    const ctx = canvas.getContext("2d");
-
-    function resizeCanvas() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = rect.width;
-      canvas.height = rect.height;
-      drawPreview();
-    }
-    window.addEventListener("resize", resizeCanvas);
-
-    function toScreen(wx, wy) {
-      const { scale, panX, panY } = state.view;
-      return {
-        x: panX + wx * scale,
-        y: panY - wy * scale
-      };
-    }
-
-    function drawTriangle(cx, cy, size, fillMode) {
-      const h = size * 0.95;
-      const pts = [
-        { x: cx, y: cy - h * 0.6 },
-        { x: cx - size * 0.65, y: cy + h * 0.45 },
-        { x: cx + size * 0.65, y: cy + h * 0.45 }
-      ];
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(pts[0].x, pts[0].y);
-      ctx.lineTo(pts[1].x, pts[1].y);
-      ctx.lineTo(pts[2].x, pts[2].y);
-      ctx.closePath();
-
-      if (fillMode === "FULL") {
-        ctx.fillStyle = "#16a34a";
-        ctx.fill();
-      } else if (fillMode === "HALF") {
-        ctx.fillStyle = "#ffffff";
-        ctx.fill();
-        ctx.save();
-        ctx.clip();
-        ctx.fillStyle = "#16a34a";
-        ctx.fillRect(cx - size, cy - h, size, h * 2);
-        ctx.restore();
-      } else {
-        ctx.fillStyle = "#ffffff";
-        ctx.fill();
-      }
-
-      ctx.lineWidth = 1.6;
-      ctx.strokeStyle = "#15803d";
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    function drawPreview() {
-      if (!ctx) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const arch = state.arch;
-      const proj = state.projeto;
-
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "#334155";
-      for (const seg of arch.paredes) {
-        if (typeof seg.x1 === "number") {
-          const a = toScreen(seg.x1, seg.y1);
-          const b = toScreen(seg.x2, seg.y2);
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
-      }
-
-      ctx.save();
-      ctx.setLineDash([6, 4]);
-      ctx.strokeStyle = "#ea580c";
-      ctx.lineWidth = 1.5;
-      for (const seg of arch.coberta) {
-        const a = toScreen(seg.x1, seg.y1);
-        const b = toScreen(seg.x2, seg.y2);
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-      }
-      ctx.restore();
-
-      ctx.font = "12px sans-serif";
-      ctx.fillStyle = "#475569";
-      for (const amb of arch.ambientes) {
-        const c = toScreen(amb.centroide.x, amb.centroide.y - 0.35);
-        ctx.fillText(`${amb.nome} (${amb.area.toFixed(1)}m²)`, c.x - 32, c.y);
-      }
-
-      if (!proj) return;
-
-      ctx.save();
-      ctx.strokeStyle = "#ca8a04";
-      ctx.lineWidth = 1.4;
-      for (const e of proj.eletrodutosTeto) {
-        const a = toScreen(e.from.x, e.from.y);
-        const b = toScreen(e.to.x, e.to.y);
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-      }
-      ctx.restore();
-
-      ctx.save();
-      ctx.setLineDash([5, 4]);
-      ctx.strokeStyle = "#0284c7";
-      ctx.lineWidth = 1.7;
-      for (const e of proj.eletrodutosPiso) {
-        ctx.beginPath();
-        e.pts.forEach((p, i) => {
-          const sp = toScreen(p.x, p.y);
-          if (i === 0) ctx.moveTo(sp.x, sp.y);
-          else ctx.lineTo(sp.x, sp.y);
-        });
-        ctx.stroke();
-      }
-      ctx.restore();
-
-      for (const lum of proj.luminarias) {
-        const sp = toScreen(lum.x, lum.y);
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, 8, 0, Math.PI * 2);
-        ctx.fillStyle = "#dcfce7";
-        ctx.fill();
-        ctx.strokeStyle = "#15803d";
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-
-        ctx.font = "bold 10px sans-serif";
-        ctx.fillStyle = "#14532d";
-        ctx.fillText(`LED ${lum.potenciaW}W (${lum.circuito})`, sp.x + 10, sp.y + 3);
-      }
-
-      for (const it of proj.interruptores) {
-        const sp = toScreen(it.x, it.y);
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, 5, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
-        ctx.fill();
-        ctx.strokeStyle = "#15803d";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        ctx.font = "10px sans-serif";
-        ctx.fillStyle = "#15803d";
-        ctx.fillText(it.comando, sp.x + 7, sp.y + 3);
-      }
-
-      for (const t of proj.tomadas) {
-        const sp = toScreen(t.x, t.y);
-        if (t.categoria === "TUE") {
-          ctx.beginPath();
-          ctx.arc(sp.x, sp.y, 11, 0, Math.PI * 2);
-          ctx.strokeStyle = "#15803d";
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
-          drawTriangle(sp.x, sp.y, 11, "FULL");
-        } else {
-          const mode = t.altura === "MEDIA" ? "HALF" : "EMPTY";
-          drawTriangle(sp.x, sp.y, 10, mode);
-        }
-
-        ctx.font = "bold 10px sans-serif";
-        ctx.fillStyle = "#0f172a";
-        ctx.fillText(`${t.potenciaW}W (${t.circuito})`, sp.x + 13, sp.y + 3);
-      }
-
-      const qsp = toScreen(proj.qd.x, proj.qd.y);
-      ctx.fillStyle = "#16a34a";
-      ctx.fillRect(qsp.x - 10, qsp.y - 6, 20, 12);
-      ctx.strokeStyle = "#052e16";
-      ctx.strokeRect(qsp.x - 10, qsp.y - 6, 20, 12);
-      ctx.font = "bold 11px sans-serif";
-      ctx.fillStyle = "#15803d";
-      ctx.fillText("QD1 (220V)", qsp.x - 18, qsp.y - 10);
-
-      const px = canvas.width - 290;
-      const py = 14;
-      ctx.fillStyle = "rgba(248, 250, 252, 0.95)";
-      ctx.fillRect(px, py, 276, Math.min(canvas.height - 28, 360));
-      ctx.strokeStyle = "#94a3b8";
-      ctx.strokeRect(px, py, 276, Math.min(canvas.height - 28, 360));
-
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "bold 11px sans-serif";
-      ctx.fillText("QUADRO DE CARGAS (220V MONO)", px + 10, py + 18);
-
-      let cy = py + 36;
-      ctx.font = "10px monospace";
-      for (const c of proj.circuitos) {
-        ctx.fillText(`${c.codigo} | ${c.potW}W | DJ ${c.disjA}A | #${c.caboMm2} | ${c.via}`, px + 10, cy);
-        cy += 15;
-      }
-
-      cy += 8;
-      ctx.font = "bold 11px sans-serif";
-      ctx.fillText("LEGENDA", px + 10, cy);
-      cy += 16;
-      ctx.font = "10px sans-serif";
-      ctx.fillText("○ LED (1 ponto central / ambiente)", px + 10, cy); cy += 14;
-      ctx.fillText("△ Tomada Baixa / Meio-Triângulo Média", px + 10, cy); cy += 14;
-      ctx.fillText("◉ TUE Split (Triângulo + Círculo / Piso)", px + 10, cy); cy += 14;
-      ctx.fillText("── Teto (Contínuo) | -- Piso (Tracejado)", px + 10, cy);
-    }
-
-    function dxfLine(layer, color, x1, y1, x2, y2) {
-      return `0\nLINE\n8\n${layer}\n62\n${color}\n10\n${x1.toFixed(4)}\n20\n${y1.toFixed(4)}\n30\n0.0\n11\n${x2.toFixed(4)}\n21\n${y2.toFixed(4)}\n31\n0.0\n`;
-    }
-
-    function dxfCircle(layer, color, cx, cy, r) {
-      return `0\nCIRCLE\n8\n${layer}\n62\n${color}\n10\n${cx.toFixed(4)}\n20\n${cy.toFixed(4)}\n30\n0.0\n40\n${r.toFixed(4)}\n`;
-    }
-
-    function dxfText(layer, color, x, y, h, text) {
-      const safe = String(text || "").replace(/[\r\n]+/g, " ");
-      return `0\nTEXT\n8\n${layer}\n62\n${color}\n10\n${x.toFixed(4)}\n20\n${y.toFixed(4)}\n30\n0.0\n40\n${h.toFixed(3)}\n1\n${safe}\n`;
-    }
-
-    function dxfTriangle(layer, color, cx, cy, size) {
-      const p1 = { x: cx, y: cy + size * 0.65 };
-      const p2 = { x: cx - size * 0.6, y: cy - size * 0.45 };
-      const p3 = { x: cx + size * 0.6, y: cy - size * 0.45 };
-      return (
-        dxfLine(layer, color, p1.x, p1.y, p2.x, p2.y) +
-        dxfLine(layer, color, p2.x, p2.y, p3.x, p3.y) +
-        dxfLine(layer, color, p3.x, p3.y, p1.x, p1.y)
-      );
-    }
-
-    function generateOutputDxf() {
-      if (!state.projeto) calcularProjetoEletrico();
-      const proj = state.projeto;
-      const arch = state.arch;
-
-      let maxX = 10, maxY = 10, minX = 0, minY = 0;
-      for (const seg of arch.paredes) {
-        if (typeof seg.x1 === "number") {
-          minX = Math.min(minX, seg.x1, seg.x2);
-          maxX = Math.max(maxX, seg.x1, seg.x2);
-          minY = Math.min(minY, seg.y1, seg.y2);
-          maxY = Math.max(maxY, seg.y1, seg.y2);
-        }
-      }
-
-      let entitiesDxf = "";
-
-      for (const seg of arch.paredes) {
-        if (typeof seg.x1 === "number") {
-          entitiesDxf += dxfLine("ARQ_PAREDES", 8, seg.x1, seg.y1, seg.x2, seg.y2);
-        }
-      }
-      for (const seg of arch.coberta) {
-        if (typeof seg.x1 === "number") {
-          entitiesDxf += dxfLine("ARQ_COBERTA", 30, seg.x1, seg.y1, seg.x2, seg.y2);
-        }
-      }
-      for (const amb of arch.ambientes) {
-        entitiesDxf += dxfText("ARQ_NOMES", 8, amb.centroide.x - 0.5, amb.centroide.y - 0.35, 0.16, `${amb.nome} (${amb.area.toFixed(1)}m2)`);
-      }
-
-      for (const e of proj.eletrodutosTeto) {
-        entitiesDxf += dxfLine("EL_ELETRODUTO_TETO", 2, e.from.x, e.from.y, e.to.x, e.to.y);
-      }
-      for (const e of proj.eletrodutosPiso) {
-        for (let i = 0; i < e.pts.length - 1; i++) {
-          entitiesDxf += dxfLine("EL_ELETRODUTO_PISO", 4, e.pts[i].x, e.pts[i].y, e.pts[i + 1].x, e.pts[i + 1].y);
-        }
-      }
-
-      for (const lum of proj.luminarias) {
-        entitiesDxf += dxfCircle("EL_ILUMINACAO", 3, lum.x, lum.y, 0.18);
-        entitiesDxf += dxfText("EL_TEXTOS", 3, lum.x + 0.22, lum.y, 0.14, `LED ${lum.potenciaW}W (${lum.circuito})`);
-      }
-
-      for (const it of proj.interruptores) {
-        entitiesDxf += dxfCircle("EL_INTERRUPTORES", 3, it.x, it.y, 0.10);
-        entitiesDxf += dxfText("EL_TEXTOS", 3, it.x + 0.14, it.y, 0.13, it.comando);
-      }
-
-      for (const t of proj.tomadas) {
-        if (t.categoria === "TUE") {
-          entitiesDxf += dxfCircle("EL_TOMADAS", 3, t.x, t.y, 0.24);
-          entitiesDxf += dxfTriangle("EL_TOMADAS", 3, t.x, t.y, 0.22);
-        } else {
-          entitiesDxf += dxfTriangle("EL_TOMADAS", 3, t.x, t.y, 0.20);
-        }
-        entitiesDxf += dxfText("EL_TEXTOS", 3, t.x + 0.28, t.y, 0.14, `${t.potenciaW}W (${t.circuito})`);
-      }
-
-      entitiesDxf += dxfText("EL_QUADRO", 3, proj.qd.x, proj.qd.y + 0.25, 0.18, "QD1");
-      entitiesDxf += dxfCircle("EL_QUADRO", 3, proj.qd.x, proj.qd.y, 0.22);
-
-      const tabX = maxX + 2.5;
-      let tabY = maxY;
-      entitiesDxf += dxfText("EL_QUADRO", 3, tabX, tabY, 0.24, "QUADRO DE CARGAS - ENEL-CE 220V MONO");
-      tabY -= 0.45;
-      for (const c of proj.circuitos) {
-        entitiesDxf += dxfText(
-          "EL_QUADRO",
-          7,
-          tabX,
-          tabY,
-          0.16,
-          `${c.codigo} | ${c.descricao} | ${c.potW}W | DJ ${c.disjA}A | #${c.caboMm2}mm2 | ${c.via}`
-        );
-        tabY -= 0.32;
-      }
-
-      tabY -= 0.35;
-      entitiesDxf += dxfText("EL_QUADRO", 3, tabX, tabY, 0.20, "RESUMO DE DEMANDA E ENTRADA");
-      tabY -= 0.34;
-      entitiesDxf += dxfText("EL_QUADRO", 7, tabX, tabY, 0.16, `Pot. Instalada: ${proj.potInstaladaW.toFixed(0)} W | Demanda (80%): ${proj.potDemandadaW.toFixed(0)} W`);
-      tabY -= 0.30;
-      entitiesDxf += dxfText("EL_QUADRO", 7, tabX, tabY, 0.16, `Geral: ${proj.disjGeralA} A | Alimentador: ${proj.alimentadorStr}`);
-
-      tabY -= 0.45;
-      entitiesDxf += dxfText("EL_QUADRO", 3, tabX, tabY, 0.20, "LEGENDA");
-      tabY -= 0.34;
-      const itensLegenda = [
-        "Circulo: Ponto de iluminacao LED central",
-        "Triangulo: Tomada de uso geral (600W / 300W)",
-        "Triangulo + Circulo: TUE Split (disjuntor 20A, ramal individual pelo piso)",
-        "Circulo pequeno: Interruptor em parede lateral (fora do giro da porta)",
-        "Linha continua: Eletroduto teto/laje | Linha tracejada: Eletroduto piso"
-      ];
-      for (const item of itensLegenda) {
-        entitiesDxf += dxfText("EL_QUADRO", 7, tabX, tabY, 0.15, item);
-        tabY -= 0.28;
-      }
-
-      return `0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1024\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n${entitiesDxf}0\nENDSEC\n0\nEOF\n`;
-    }
-
-    function refreshTueSelect() {
-      const sel = document.getElementById("tueAmbiente");
-      sel.innerHTML = `<option value="">Selecione um ambiente lido...</option>`;
-      for (const amb of state.arch.ambientes) {
-        const opt = document.createElement("option");
-        opt.value = amb.nome;
-        opt.textContent = `${amb.nome} (${amb.area.toFixed(1)} m2)`;
-        sel.appendChild(opt);
-      }
-    }
-
-    function renderTueList() {
-      const list = document.getElementById("tueList");
-      list.innerHTML = "";
-      state.tues.forEach((t, idx) => {
-        const div = document.createElement("div");
-        div.className = "tue-item";
-        div.innerHTML = `<span><strong>${t.nome}</strong> (${t.ambienteNome || "Geral"}) &mdash; ${t.potencia}W</span>`;
-        const btn = document.createElement("button");
-        btn.textContent = "x";
-        btn.onclick = () => {
-          state.tues.splice(idx, 1);
-          renderTueList();
-          calcularProjetoEletrico();
-        };
-        div.appendChild(btn);
-        list.appendChild(div);
-      });
-    }
-
-    document.getElementById("dxfFile").addEventListener("change", (ev) => {
-      const file = ev.target.files[0];
+    function handleAvatarUpload(event) {
+      const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const text = e.target.result;
-          const ents = parseDxfAscii(text);
-          state.arch = buildArchitecture(ents);
-          refreshTueSelect();
-          calcularProjetoEletrico();
-          document.getElementById("statusBadge").textContent = ` — ${file.name}`;
-        } catch (err) {
-          log(`Erro ao processar DXF: ${err.message}`);
+      reader.onload = function(e) {
+        appState.avatar = e.target.result;
+        saveState();
+        showToast('Foto de perfil atualizada!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function editCrp() {
+      const val = prompt('Digite seu número de CRP (ex.: CRP 11/12345):', appState.crp || 'CRP 11/');
+      if (val !== null) {
+        appState.crp = val.trim();
+        saveState();
+        showToast('CRP atualizado no perfil e nos documentos!');
+      }
+    }
+
+    function addAppointment(e) {
+      e.preventDefault();
+      const patientId = document.getElementById('agendaPatientSelect').value;
+      const date = document.getElementById('agendaDate').value;
+      const time = document.getElementById('agendaTime').value;
+      const mode = document.getElementById('agendaMode').value;
+
+      if (!patientId) {
+        showToast('Cadastre um paciente primeiro.');
+        return;
+      }
+
+      appState.appointments.push({
+        id: 'a_' + Date.now(),
+        patientId,
+        date,
+        time,
+        mode,
+        status: 'Confirmada'
+      });
+      saveState();
+      showToast('Atendimento agendado!');
+    }
+
+    function removeAppointment(id) {
+      appState.appointments = appState.appointments.filter(a => a.id !== id);
+      saveState();
+      showToast('Agendamento removido.');
+    }
+
+    function openSessionForPatient(patientId) {
+      switchTab('prontuario');
+      const sel = document.getElementById('recordPatientSelect');
+      sel.value = patientId;
+      renderPatientHistory();
+    }
+
+    function addPatient(e) {
+      e.preventDefault();
+      const name = document.getElementById('patName').value.trim();
+      const age = document.getElementById('patAge').value.trim();
+      const phone = document.getElementById('patPhone').value.trim();
+      const focus = document.getElementById('patFocus').value;
+      const notes = document.getElementById('patNotes').value.trim();
+
+      if (!name) return;
+
+      appState.patients.unshift({
+        id: 'p_' + Date.now(),
+        name,
+        age,
+        phone,
+        focus,
+        notes,
+        sessions: []
+      });
+
+      e.target.reset();
+      saveState();
+      showToast('Paciente cadastrado com sucesso!');
+    }
+
+    function deletePatient(id) {
+      if (!confirm('Deseja realmente excluir este paciente e todo o histórico de sessões dele?')) return;
+      appState.patients = appState.patients.filter(p => p.id !== id);
+      appState.appointments = appState.appointments.filter(a => a.patientId !== id);
+      saveState();
+      showToast('Paciente removido.');
+    }
+
+    let recognition = null;
+    let isRecording = false;
+    let currentSpeaker = 'Dra. Éryda';
+
+    function updateSpeakerBadge() {
+      const pill = document.getElementById('speakerStatusPill');
+      if (currentSpeaker === 'Dra. Éryda') {
+        pill.textContent = '🎙️ Falante ativo: Dra. Éryda';
+        pill.className = 'speaker-pill speaker-psi';
+      } else {
+        pill.textContent = '🗣️ Falante ativo: Paciente';
+        pill.className = 'speaker-pill speaker-pac';
+      }
+    }
+
+    function switchSpeaker() {
+      currentSpeaker = (currentSpeaker === 'Dra. Éryda') ? 'Paciente' : 'Dra. Éryda';
+      updateSpeakerBadge();
+
+      const area = document.getElementById('sessionText');
+      const prefix = '\n[' + currentSpeaker + ']: ';
+      area.value = (area.value.trim() ? area.value.trimEnd() + prefix : '[' + currentSpeaker + ']: ');
+      area.focus();
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function insertPostSessionSummary() {
+      const area = document.getElementById('sessionText');
+      const header = (area.value.trim() ? '\n\nResumo Clínico Pós-Sessão:\n' : 'Resumo Clínico Pós-Sessão:\n');
+      area.value += header;
+      area.focus();
+      if (!isRecording) toggleVoiceRecording(true);
+    }
+
+    function handleSessionKeydown(e) {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        switchSpeaker();
+      }
+    }
+
+    function toggleVoiceRecording(skipSpeakerTag = false) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert('Seu navegador não suporta transcrição nativa por voz. Recomendamos abrir no Google Chrome, Microsoft Edge ou Safari atualizado (iPhone/iPad).');
+        return;
+      }
+
+      if (isRecording) {
+        isRecording = false;
+        if (recognition) recognition.stop();
+        document.getElementById('toggleVoiceBtn').innerHTML = '🎙️ Iniciar Gravação e Transcrição';
+        document.getElementById('toggleVoiceBtn').classList.remove('btn-danger');
+        document.getElementById('toggleVoiceBtn').classList.add('btn-primary');
+        document.getElementById('recIndicator').style.display = 'none';
+        document.getElementById('interimTranscript').style.display = 'none';
+        showToast('Gravação encerrada.');
+        return;
+      }
+
+      const area = document.getElementById('sessionText');
+      if (!skipSpeakerTag && !area.value.trim()) {
+        area.value = '[' + currentSpeaker + ']: ';
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = 'pt-BR';
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      recognition.onstart = () => {
+        isRecording = true;
+        document.getElementById('toggleVoiceBtn').innerHTML = '⏹️ Parar Gravação';
+        document.getElementById('toggleVoiceBtn').classList.remove('btn-primary');
+        document.getElementById('toggleVoiceBtn').classList.add('btn-danger');
+        document.getElementById('recIndicator').style.display = 'inline-block';
+        document.getElementById('interimTranscript').style.display = 'block';
+      };
+
+      recognition.onresult = (event) => {
+        let interim = '';
+        let finalChunk = '';
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalChunk += transcript;
+          } else {
+            interim += transcript;
+          }
+        }
+
+        document.getElementById('interimTranscript').textContent = interim ? 'Ouvindo: ' + interim : 'Ouvindo...';
+
+        if (finalChunk) {
+          const clean = finalChunk.trim();
+          const formatted = clean.charAt(0).toUpperCase() + clean.slice(1);
+          const needsSpace = area.value.length > 0 && !area.value.endsWith(' ') && !area.value.endsWith('\n');
+          area.value += (needsSpace ? ' ' : '') + formatted + '.';
+          area.scrollTop = area.scrollHeight;
         }
       };
-      reader.readAsText(file);
-    });
 
-    document.getElementById("btnAddTue").addEventListener("click", () => {
-      const ambNome = document.getElementById("tueAmbiente").value || (state.arch.ambientes[0]?.nome || "Quarto");
-      const nome = document.getElementById("tueNome").value.trim() || "Split 12.000 BTUs";
-      const potencia = parseFloat(document.getElementById("tuePot").value) || 1100;
-      const amb = state.arch.ambientes.find(a => a.nome === ambNome);
-      const offset = (state.tues.length + 1) * 0.45;
-      state.tues.push({
-        id: `tue_${Date.now()}`,
-        nome,
-        potencia,
-        ambienteNome: ambNome,
-        x: amb ? amb.centroide.x + offset : 2 + offset,
-        y: amb ? amb.centroide.y + 0.6 : 2
-      });
-      renderTueList();
-      calcularProjetoEletrico();
-    });
+      recognition.onerror = (event) => {
+        if (event.error === 'not-allowed') {
+          isRecording = false;
+          alert('Permissão de microfone bloqueada. Libere o acesso ao microfone nas configurações do navegador.');
+        }
+      };
 
-    document.getElementById("btnRecalc").addEventListener("click", calcularProjetoEletrico);
+      recognition.onend = () => {
+        if (isRecording) {
+          try { recognition.start(); } catch (e) {}
+        }
+      };
 
-    document.getElementById("btnExportDxf").addEventListener("click", () => {
-      const dxfContent = generateOutputDxf();
-      const blob = new Blob([dxfContent], { type: "application/dxf" });
+      try {
+        recognition.start();
+      } catch (e) {
+        showToast('Não foi possível iniciar o microfone.');
+      }
+    }
+
+    function clearSessionEditor() {
+      document.getElementById('sessionText').value = '';
+      document.getElementById('sessionPlan').value = '';
+    }
+
+    function saveSessionNote() {
+      const patientId = document.getElementById('recordPatientSelect').value;
+      const date = document.getElementById('sessionDateInput').value;
+      const text = document.getElementById('sessionText').value.trim();
+      const plan = document.getElementById('sessionPlan').value.trim();
+
+      if (!patientId) {
+        showToast('Selecione ou cadastre um paciente primeiro.');
+        return;
+      }
+      if (!text) {
+        showToast('Escreva ou grave o conteúdo da sessão antes de salvar.');
+        return;
+      }
+
+      const patient = appState.patients.find(p => p.id === patientId);
+      if (patient) {
+        patient.sessions.unshift({
+          id: 's_' + Date.now(),
+          date,
+          text,
+          plan
+        });
+        clearSessionEditor();
+        saveState();
+        showToast('Evolução salva no prontuário!');
+      }
+    }
+
+    function deleteSessionNote(patientId, sessionId) {
+      if (!confirm('Remover esta evolução do histórico?')) return;
+      const patient = appState.patients.find(p => p.id === patientId);
+      if (patient) {
+        patient.sessions = patient.sessions.filter(s => s.id !== sessionId);
+        saveState();
+        showToast('Registro removido.');
+      }
+    }
+
+    function loadDocumentTemplate() {
+      const type = document.getElementById('docTemplateSelect').value;
+      const patientId = document.getElementById('docPatientSelect').value;
+      const extra = document.getElementById('docExtraDetail').value.trim() || '14h00 às 14h50';
+      const patient = appState.patients.find(p => p.id === patientId);
+      const patientName = patient ? patient.name.replace(' (Exemplo)', '') : '[Nome do(a) Paciente]';
+      const todayFormatted = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+      const crpInfo = appState.crp || 'CRP 11/XXXXX';
+
+      const templates = {
+        declaracao: `DECLARAÇÃO DE COMPARECIMENTO
+
+Declaro, para os devidos fins, que ${patientName} compareceu a atendimento psicológico nesta data, no horário de ${extra}, sob minha responsabilidade profissional.
+
+Por ser expressão da verdade, firmo a presente declaração.
+
+[Cidade - UF], ${todayFormatted}.`,
+
+        atestado: `ATESTADO PSICOLÓGICO
+
+Atesto, para fins de comprovação junto à instituição solicitante, que ${patientName} encontra-se em acompanhamento psicológico clínico sob meus cuidados profissionais, necessitando de afastamento de suas atividades laborais/acadêmicas pelo período de [X] dias, a contar desta data, em razão de condições emocionais que demandam cuidado e repouso terapêutico.
+
+Documento emitido em conformidade com a Resolução CFP nº 06/2019, resguardado o sigilo profissional.
+
+[Cidade - UF], ${todayFormatted}.`,
+
+        relatorio: `RELATÓRIO PSICOLÓGICO
+
+1. IDENTIFICAÇÃO
+Paciente: ${patientName}
+Solicitante / Finalidade: Encaminhamento multiprofissional / Acompanhamento clínico
+Psicóloga Responsável: Éryda Dutra (${crpInfo})
+
+2. DESCRIÇÃO DA DEMANDA E EVOLUÇÃO
+O(A) paciente encontra-se em acompanhamento psicoterapêutico regular, apresentando demandas relacionadas a ${patient ? patient.focus.toLowerCase() : 'saúde emocional e regulação afetiva'}. Ao longo das sessões realizadas, observa-se engajamento no processo terapêutico e construção gradativa de recursos de enfrentamento.
+
+3. CONCLUSÃO E ENCAMINHAMENTO
+Sugere-se a continuidade do acompanhamento psicológico integrado à avaliação complementar da equipe de saúde, mantendo-me à disposição para diálogo interdisciplinar.
+
+[Cidade - UF], ${todayFormatted}.`,
+
+        contrato: `CONTRATO DE PRESTAÇÃO DE SERVIÇOS PSICOLÓGICOS E TERMO DE SIGILO (LGPD)
+
+Pelo presente instrumento, a Psicóloga Éryda Dutra (${crpInfo}) e o(a) paciente ${patientName} estabelecem as seguintes diretrizes para o acompanhamento psicoterapêutico:
+
+1. DAS SESSÕES: Os atendimentos têm duração de 50 minutos, realizados semanalmente no horário acordado (${extra}).
+2. FALTAS E REAGENDAMENTOS: Solicita-se aviso prévio mínimo de 24 horas para cancelamento ou remarcação sem ônus.
+3. SIGILO PROFISSIONAL E LGPD: Todas as informações compartilhadas em sessão são estritamente protegidas pelo Código de Ética Profissional do Psicólogo e pela Lei Geral de Proteção de Dados (Lei nº 13.709/2018), sendo os registros clínicos armazenados localmente sob guarda exclusiva da profissional.
+4. HONORÁRIOS: Valor acordado por sessão: [R$ XXX,XX].
+
+[Cidade - UF], ${todayFormatted}.
+
+Assinatura do(a) Paciente: ___________________________________________`,
+
+        recibo: `RECIBO DE ATENDIMENTO PSICOLÓGICO
+
+Recebi de ${patientName} a importância de ${extra.includes('R$') ? extra : 'R$ 150,00 (cento e cinquenta reais)'}, referente à realização de sessão de psicoterapia clínica individual.
+
+Para maior clareza, firmo o presente recibo.
+
+[Cidade - UF], ${todayFormatted}.`
+      };
+
+      document.getElementById('docEditorArea').value = templates[type] || '';
+    }
+
+    function triggerCleanPrint(categoryTitle, bodyContent) {
+      document.getElementById('a4CrpText').textContent = appState.crp ? appState.crp : 'Psicóloga Clínica';
+      document.getElementById('a4FooterCrp').textContent = appState.crp ? 'Psicóloga Clínica • ' + appState.crp : 'Psicóloga Clínica';
+      document.getElementById('a4DocCategory').textContent = categoryTitle;
+      document.getElementById('a4DateText').textContent = new Date().toLocaleDateString('pt-BR');
+      document.getElementById('a4BodyContent').textContent = bodyContent;
+
+      document.body.classList.add('clean-print-mode');
+      window.scrollTo(0, 0);
+
+      setTimeout(() => {
+        try {
+          window.print();
+        } catch (e) {
+          console.warn('Impressão direta bloqueada, usando modo folha limpa.');
+        }
+      }, 200);
+    }
+
+    function exitCleanPrintMode() {
+      document.body.classList.remove('clean-print-mode');
+    }
+
+    function printCurrentRecord() {
+      const patientId = document.getElementById('recordPatientSelect').value;
+      const patient = appState.patients.find(p => p.id === patientId);
+      if (!patient) {
+        showToast('Selecione um paciente para gerar o PDF.');
+        return;
+      }
+
+      let content = 'PRONTUÁRIO PSICOLÓGICO INDIVIDUAL\n';
+      content += 'Paciente: ' + patient.name + '\n';
+      if (patient.age) content += 'Idade: ' + patient.age + ' anos\n';
+      if (patient.phone) content += 'Contato: ' + patient.phone + '\n';
+      content += 'Demanda / Foco: ' + patient.focus + '\n';
+      if (patient.notes) content += 'Observações Iniciais: ' + patient.notes + '\n';
+      content += '\n------------------------------------------------------------\nHISTÓRICO DE SESSÕES\n------------------------------------------------------------\n\n';
+
+      if (patient.sessions.length === 0) {
+        content += 'Nenhuma evolução registrada até o momento.';
+      } else {
+        patient.sessions.forEach((s, idx) => {
+          const d = s.date ? s.date.split('-').reverse().join('/') : '';
+          content += 'Sessão #' + (patient.sessions.length - idx) + ' — Data: ' + d + '\n';
+          content += s.text + '\n';
+          if (s.plan) content += 'Intervenção / Plano: ' + s.plan + '\n';
+          content += '\n------------------------------------------------------------\n\n';
+        });
+      }
+
+      triggerCleanPrint('Prontuário Psicológico', content);
+    }
+
+    function printCustomDocument() {
+      const select = document.getElementById('docTemplateSelect');
+      const title = select.options[select.selectedIndex].text;
+      const body = document.getElementById('docEditorArea').value;
+      triggerCleanPrint(title, body);
+    }
+
+    function exportBackup() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
+      const a = document.createElement('a');
+      const dateStamp = new Date().toISOString().split('T')[0];
       a.href = url;
-      a.download = "PROJETO_ELETRICO_EXPORTADO.dxf";
+      a.download = 'backup-consultorio-eryda-' + dateStamp + '.json';
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      log("Arquivo PROJETO_ELETRICO_EXPORTADO.dxf gerado com sucesso.");
-    });
+      showToast('Backup baixado com sucesso!');
+    }
 
-    document.getElementById("btnZoomIn").addEventListener("click", () => { state.view.scale *= 1.2; drawPreview(); });
-    document.getElementById("btnZoomOut").addEventListener("click", () => { state.view.scale /= 1.2; drawPreview(); });
-    document.getElementById("btnResetView").addEventListener("click", () => {
-      state.view.scale = 28;
-      state.view.panX = 60;
-      state.view.panY = canvas.height - 60;
-      drawPreview();
-    });
+    function importBackup() {
+      const input = document.getElementById('importFileInput');
+      if (!input.files || !input.files[0]) {
+        showToast('Selecione um arquivo .json primeiro.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported.patients || !Array.isArray(imported.patients)) {
+            throw new Error('Formato inválido');
+          }
+          appState = { ...appState, ...imported };
+          saveState();
+          showToast('Dados restaurados com sucesso!');
+        } catch (err) {
+          alert('O arquivo selecionado não é um backup válido do consultório.');
+        }
+      };
+      reader.readAsText(input.files[0]);
+    }
 
-    canvas.addEventListener("mousedown", (e) => {
-      state.view.isDragging = true;
-      state.view.lastX = e.clientX;
-      state.view.lastY = e.clientY;
-    });
-    window.addEventListener("mousemove", (e) => {
-      if (!state.view.isDragging) return;
-      state.view.panX += e.clientX - state.view.lastX;
-      state.view.panY += e.clientY - state.view.lastY;
-      state.view.lastX = e.clientX;
-      state.view.lastY = e.clientY;
-      drawPreview();
-    });
-    window.addEventListener("mouseup", () => { state.view.isDragging = false; });
+    function editGiftMessage() {
+      const current = document.getElementById('giftMessageDisplay').textContent;
+      const updated = prompt('Edite o texto da mensagem de confraternização:', current);
+      if (updated !== null && updated.trim()) {
+        appState.giftMessage = updated.trim();
+        saveState();
+        showToast('Mensagem atualizada!');
+      }
+    }
 
-    resizeCanvas();
-    state.arch = buildArchitecture([]);
-    refreshTueSelect();
-    calcularProjetoEletrico();
+    function refreshUI() {
+      document.getElementById('sidebarAvatarImg').src = appState.avatar || DEFAULT_AVATAR;
+      document.getElementById('mobileAvatarImg').src = appState.avatar || DEFAULT_AVATAR;
+
+      document.getElementById('sidebarCrpText').textContent = appState.crp || 'Adicionar CRP';
+      document.getElementById('mobileCrpBadge').textContent = appState.crp || 'Psicologia Clínica';
+
+      if (appState.giftMessage) {
+        document.getElementById('giftMessageDisplay').textContent = appState.giftMessage;
+      }
+
+      document.getElementById('statPatients').textContent = appState.patients.length;
+      document.getElementById('statAppointments').textContent = appState.appointments.length;
+      const totalSessions = appState.patients.reduce((acc, p) => acc + (p.sessions ? p.sessions.length : 0), 0);
+      document.getElementById('statNotes').textContent = totalSessions;
+
+      const selects = ['agendaPatientSelect', 'recordPatientSelect', 'docPatientSelect'];
+      selects.forEach(selId => {
+        const sel = document.getElementById(selId);
+        const prevVal = sel.value;
+        sel.innerHTML = '';
+        if (appState.patients.length === 0) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = 'Nenhum paciente cadastrado';
+          sel.appendChild(opt);
+        } else {
+          appState.patients.forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.id;
+            opt.textContent = p.name;
+            sel.appendChild(opt);
+          });
+          if (prevVal && appState.patients.some(p => p.id === prevVal)) {
+            sel.value = prevVal;
+          }
+        }
+      });
+
+      renderAppointments();
+      renderPatients();
+      renderPatientHistory();
+    }
+
+    function renderAppointments() {
+      const container = document.getElementById('appointmentsList');
+      if (appState.appointments.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem;">Nenhum horário agendado no momento.</p>';
+        return;
+      }
+
+      const sorted = [...appState.appointments].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      container.innerHTML = sorted.map(app => {
+        const pat = appState.patients.find(p => p.id === app.patientId);
+        const patName = pat ? pat.name : 'Paciente removido';
+        const dateBr = app.date ? app.date.split('-').reverse().join('/') : '';
+        return `
+          <div class="list-item">
+            <div>
+              <div style="font-weight:700; color:var(--bordo);">${patName}</div>
+              <div style="font-size:0.82rem; color:var(--text-muted);">📅 ${dateBr} às <strong>${app.time}</strong> &bull; <span class="badge badge-sage">${app.mode}</span></div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm btn-primary" onclick="openSessionForPatient('${app.patientId}')">Atender</button>
+              <button class="btn btn-sm btn-outline" onclick="removeAppointment('${app.id}')" title="Remover">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPatients() {
+      const container = document.getElementById('patientsList');
+      const query = (document.getElementById('searchPatientInput').value || '').toLowerCase();
+      const filtered = appState.patients.filter(p => p.name.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem;">Nenhum paciente encontrado.</p>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => `
+        <div class="list-item">
+          <div style="flex:1; min-width:200px;">
+            <div style="font-weight:700; font-size:0.98rem; color:var(--bordo);">${p.name} ${p.age ? '(' + p.age + ' anos)' : ''}</div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">${p.phone ? '📱 ' + p.phone + ' &bull; ' : ''}<span class="badge badge-bordo">${p.focus}</span></div>
+            ${p.notes ? '<div style="font-size:0.82rem; color:var(--text-main); margin-top:6px;">' + p.notes + '</div>' : ''}
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm btn-sage" onclick="openSessionForPatient('${p.id}')">Prontuário (${p.sessions.length})</button>
+            <button class="btn btn-sm btn-danger" onclick="deletePatient('${p.id}')" title="Excluir paciente">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPatientHistory() {
+      const container = document.getElementById('patientHistoryList');
+      const patientId = document.getElementById('recordPatientSelect').value;
+      const patient = appState.patients.find(p => p.id === patientId);
+
+      if (!patient || patient.sessions.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem;">Nenhuma evolução salva para este paciente ainda.</p>';
+        return;
+      }
+
+      container.innerHTML = patient.sessions.map((s, idx) => {
+        const dateBr = s.date ? s.date.split('-').reverse().join('/') : '';
+        return `
+          <div style="border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:12px; background:#FFFEFC;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="badge badge-bordo">Sessão #${patient.sessions.length - idx} &bull; ${dateBr}</span>
+              <button class="btn btn-sm btn-outline" onclick="deleteSessionNote('${patient.id}', '${s.id}')">Excluir</button>
+            </div>
+            <div style="white-space:pre-wrap; font-size:0.9rem; color:var(--text-main);">${s.text}</div>
+            ${s.plan ? '<div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); font-size:0.82rem; color:var(--sage);"><strong>Plano / Intervenção:</strong> ' + s.plan + '</div>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const today = new Date();
+      const isoToday = today.toISOString().split('T')[0];
+      document.getElementById('agendaDate').value = isoToday;
+      document.getElementById('sessionDateInput').value = isoToday;
+      document.getElementById('todayDateLabel').textContent = today.toLocaleDateString('pt-BR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+
+      loadState();
+      refreshUI();
+      loadDocumentTemplate();
+    });
   </script>
 </body>
 </html>
