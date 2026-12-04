@@ -146,31 +146,31 @@
 <body>
   <aside>
     <div>
-      <h1>DXF → Projeto Elétrico</h1>
-      <div class="sub">NBR 5410 + NBR 5444 + Enel-CE (220 V Monofásico)</div>
+      <h1>DXF &rarr; Projeto El&eacute;trico</h1>
+      <div class="sub">NBR 5410 + NBR 5444 + Enel-CE (220 V Monof&aacute;sico)</div>
     </div>
 
     <div class="card">
-      <h2>1. Arquivo DXF Arquitetônico</h2>
+      <h2>1. Arquivo DXF Arquitet&ocirc;nico</h2>
       <label for="dxfFile">Upload do DXF (em metros, ex.: TESTE_CAD.dxf)</label>
       <input type="file" id="dxfFile" accept=".dxf" />
       <div class="row">
         <div>
-          <label for="tensao">Tensão (V)</label>
+          <label for="tensao">Tens&atilde;o (V)</label>
           <input type="number" id="tensao" value="220" />
         </div>
         <div>
-          <label for="fatorSeg">Fator Segurança</label>
+          <label for="fatorSeg">Fator Seguran&ccedil;a</label>
           <input type="number" id="fatorSeg" step="0.05" value="1.25" />
         </div>
       </div>
       <div class="row">
         <div>
-          <label for="fatorDemanda">Critério Demanda</label>
+          <label for="fatorDemanda">Crit&eacute;rio Demanda</label>
           <input type="number" id="fatorDemanda" step="0.05" value="0.80" />
         </div>
         <div>
-          <label for="potLed">Potência LED Padrão (W)</label>
+          <label for="potLed">Pot&ecirc;ncia LED Padr&atilde;o (W)</label>
           <input type="number" id="potLed" step="1" value="18" />
         </div>
       </div>
@@ -184,11 +184,11 @@
       </select>
       <div class="row">
         <div>
-          <label for="tueNome">Descrição</label>
+          <label for="tueNome">Descri&ccedil;&atilde;o</label>
           <input type="text" id="tueNome" value="Split 12.000 BTUs" />
         </div>
         <div>
-          <label for="tuePot">Potência (W)</label>
+          <label for="tuePot">Pot&ecirc;ncia (W)</label>
           <input type="number" id="tuePot" value="1100" step="50" />
         </div>
       </div>
@@ -199,15 +199,15 @@
     </div>
 
     <div class="card">
-      <h2>3. Exportação DXF</h2>
-      <button type="button" class="btn-primary" id="btnExportDxf">Baixar DXF Elétrico Completo</button>
+      <h2>3. Exporta&ccedil;&atilde;o DXF</h2>
+      <button type="button" class="btn-primary" id="btnExportDxf">Baixar DXF El&eacute;trico Completo</button>
       <div style="margin-top:8px;">
-        <button type="button" class="btn-warn" id="btnRecalc">Recalcular &amp; Atualizar Prévia</button>
+        <button type="button" class="btn-warn" id="btnRecalc">Recalcular &amp; Atualizar Pr&eacute;via</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>Diagnóstico da Leitura</h2>
+      <h2>Diagn&oacute;stico da Leitura</h2>
       <div class="log" id="diagLog">Aguardando upload do arquivo .dxf...</div>
     </div>
   </aside>
@@ -215,20 +215,20 @@
   <main>
     <div class="toolbar">
       <div>
-        <strong>Prévia da Planta Elétrica, Quadro de Cargas, Unifilar, Materiais e Legenda</strong>
-        <span class="sub" id="statusBadge"> — Nenhum arquivo carregado</span>
+        <strong>Pr&eacute;via da Planta El&eacute;trica, Quadro de Cargas, Unifilar, Materiais e Legenda</strong>
+        <span class="sub" id="statusBadge"> &mdash; Nenhum arquivo carregado</span>
       </div>
       <div style="display:flex; gap:8px;">
         <button type="button" class="btn-secondary" id="btnZoomIn">+</button>
-        <button type="button" class="btn-secondary" id="btnZoomOut">−</button>
+        <button type="button" class="btn-secondary" id="btnZoomOut">&minus;</button>
         <button type="button" class="btn-secondary" id="btnResetView">Ajustar Tela</button>
       </div>
     </div>
 
     <div class="summary-grid" id="kpiGrid">
-      <div class="kpi"><div class="k-label">Potência Instalada</div><div class="k-val" id="kpiPotInst">0 W</div></div>
-      <div class="kpi"><div class="k-label">Potência Demandada (80%)</div><div class="k-val" id="kpiPotDem">0 W</div></div>
-      <div class="kpi"><div class="k-label">Entrada Enel-CE</div><div class="k-val" id="kpiEnel">220V · 63A · 2#16mm²</div></div>
+      <div class="kpi"><div class="k-label">Pot&ecirc;ncia Instalada</div><div class="k-val" id="kpiPotInst">0 W</div></div>
+      <div class="kpi"><div class="k-label">Pot&ecirc;ncia Demandada (80%)</div><div class="k-val" id="kpiPotDem">0 W</div></div>
+      <div class="kpi"><div class="k-label">Entrada Enel-CE</div><div class="k-val" id="kpiEnel">220V &middot; 63A &middot; 2#16mm&sup2;</div></div>
       <div class="kpi"><div class="k-label">Circuitos Gerados</div><div class="k-val" id="kpiCirc">0</div></div>
     </div>
 
@@ -238,20 +238,17 @@
   </main>
 
   <script>
-    // =========================================================================
-    // ESTADO GLOBAL DA APLICAÇÃO
-    // =========================================================================
     const state = {
       rawDxf: null,
       arch: {
         paredes: [],
         aberturas: [],
-        ambientes: [], // { nome, pts: [{x,y}], area, perimetro, centroide, tipo }
+        ambientes: [],
         nomes: [],
         coberta: [],
         quadroRef: null
       },
-      tues: [], // { id, nome, potencia, ambienteNome, x, y }
+      tues: [],
       projeto: null,
       view: { scale: 28, panX: 60, panY: 500, isDragging: false, lastX: 0, lastY: 0 }
     };
@@ -263,9 +260,6 @@
       logEl.scrollTop = logEl.scrollHeight;
     }
 
-    // =========================================================================
-    // 1. PARSER DXF ASCII ROBUSTO (LWPOLYLINE, POLYLINE, LINE, ARC, CIRCLE, TEXT, MTEXT)
-    // =========================================================================
     function parseDxfAscii(text) {
       const lines = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
       const pairs = [];
@@ -275,7 +269,6 @@
         if (!Number.isNaN(code)) pairs.push([code, val]);
       }
 
-      // Localiza seção ENTITIES
       let inEntities = false;
       const entities = [];
       let current = null;
@@ -333,8 +326,20 @@
         }
 
         if (code === 8) current.layer = val;
-        if (code === 10) current.x1 = parseFloat(val) || 0;
-        if (code === 20) current.y1 = parseFloat(val) || 0;
+        if (code === 10) {
+          if (current.type === "LWPOLYLINE") {
+            current.vertices.push({ x: parseFloat(val) || 0, y: 0 });
+          } else {
+            current.x1 = parseFloat(val) || 0;
+          }
+        }
+        if (code === 20) {
+          if (current.type === "LWPOLYLINE" && current.vertices.length > 0) {
+            current.vertices[current.vertices.length - 1].y = parseFloat(val) || 0;
+          } else {
+            current.y1 = parseFloat(val) || 0;
+          }
+        }
         if (code === 11) current.x2 = parseFloat(val) || 0;
         if (code === 21) current.y2 = parseFloat(val) || 0;
         if (code === 40) current.r = parseFloat(val) || 0;
@@ -481,14 +486,12 @@
         }
       }
 
-      // Associa nomes aos polígonos de ARQ_AMBIENTES
       for (const amb of arch.ambientes) {
         const match = arch.nomes.find(n => pointInPolygon(n, amb.pts));
         if (match) amb.nome = match.text;
         amb.tipo = classifyRoom(amb.nome);
       }
 
-      // Fallback caso o DXF não tenha polígonos em ARQ_AMBIENTES mas tenha textos de cômodos
       if (arch.ambientes.length === 0 && arch.nomes.length > 0) {
         arch.nomes.forEach((n, idx) => {
           const box = [
@@ -510,7 +513,6 @@
         });
       }
 
-      // Fallback final se o DXF estiver vazio ou sem ambientes identificados
       if (arch.ambientes.length === 0) {
         const demoRooms = [
           { nome: "Sala de Estar", x: 0.5, y: 0.5, w: 4.5, h: 4.0 },
@@ -540,7 +542,7 @@
             { x1: r.x, y1: r.y + r.h, x2: r.x, y2: r.y }
           );
         });
-        log("Aviso: nenhum ambiente em ARQ_AMBIENTES encontrado; exibindo base de referência.");
+        log("Aviso: nenhum ambiente em ARQ_AMBIENTES encontrado; exibindo base de referencia.");
       }
 
       if (!arch.quadroRef) {
@@ -548,13 +550,10 @@
         arch.quadroRef = { x: first.x + 1.2, y: first.y + 1.2 };
       }
 
-      log(`Ambientes identificados: ${arch.ambientes.map(a => `${a.nome} (${a.area.toFixed(1)}m²)`).join(", ")}`);
+      log(`Ambientes identificados: ${arch.ambientes.map(a => `${a.nome} (${a.area.toFixed(1)}m2)`).join(", ")}`);
       return arch;
     }
 
-    // =========================================================================
-    // 2. MOTOR DE CÁLCULO NBR 5410 + ENEL-CE (220V) + REGRAS DO PROFESSOR
-    // =========================================================================
     function calcIluminacaoVaNbr5410(area) {
       if (area <= 6) return 100;
       const extra = Math.floor((area - 6) / 4);
@@ -590,14 +589,13 @@
 
       const qd = { ...arch.quadroRef, label: "QD1" };
 
-      // --- ILUMINAÇÃO LED (1 ponto central por ambiente; 1 na sala e 1 na garagem) ---
       let potIlumTotalW = 0;
       let potIlumNbrVa = 0;
 
       arch.ambientes.forEach((amb, idx) => {
         const vaNbr = calcIluminacaoVaNbr5410(amb.area);
         potIlumNbrVa += vaNbr;
-        const ledW = potLedDefault; // potência LED única por ambiente (sem misturar potências)
+        const ledW = potLedDefault;
         potIlumTotalW += ledW;
 
         luminarias.push({
@@ -611,7 +609,6 @@
           comando: `c${idx + 1}`
         });
 
-        // Interruptor em parede lateral livre (fora do arco de abertura)
         const p0 = amb.pts[0];
         const p1 = amb.pts[1] || p0;
         let ix = p0.x + (p1.x - p0.x) * 0.25;
@@ -631,7 +628,6 @@
           ambiente: amb.nome
         });
 
-        // Eletroduto de teto (linha contínua): QD1 -> Luminária -> Interruptor
         eletrodutosTeto.push({
           from: { x: qd.x, y: qd.y },
           to: { x: amb.centroide.x, y: amb.centroide.y },
@@ -648,7 +644,6 @@
         });
       });
 
-      // --- TUGs (Tomadas de Uso Geral: 600 W cozinha/serviço/banheiro; 300 W demais/PC) ---
       let potTugsW = 0;
       let tugCounter = 1;
 
@@ -670,7 +665,6 @@
           let tx = a.x + (b.x - a.x) * t;
           let ty = a.y + (b.y - a.y) * t;
 
-          // Desloca levemente para dentro do perímetro e evita aberturas
           tx += (amb.centroide.x - tx) * 0.12;
           ty += (amb.centroide.y - ty) * 0.12;
           if (nearOpening({ x: tx, y: ty }, arch.aberturas, 0.55)) {
@@ -715,11 +709,10 @@
         }
       });
 
-      // --- TUEs (Splits 12.000 BTUs / Cargas Dedicadas: Disjuntor 20A, círculo ao redor, eletroduto individual pelo PISO) ---
       let potTuesW = 0;
       const circuitos = [
-        { codigo: "C1", descricao: "Iluminação LED (Geral)", tipo: "ILUM", potW: potIlumTotalW, disjA: 16, caboMm2: 2.5, via: "TETO" },
-        { codigo: "C2", descricao: "TUGs Cozinha / Serviço / WC", tipo: "TUG", potW: 0, disjA: 20, caboMm2: 2.5, via: "TETO" },
+        { codigo: "C1", descricao: "Iluminacao LED (Geral)", tipo: "ILUM", potW: potIlumTotalW, disjA: 16, caboMm2: 2.5, via: "TETO" },
+        { codigo: "C2", descricao: "TUGs Cozinha / Servico / WC", tipo: "TUG", potW: 0, disjA: 20, caboMm2: 2.5, via: "TETO" },
         { codigo: "C3", descricao: "TUGs Salas / Quartos / Geral", tipo: "TUG", potW: 0, disjA: 20, caboMm2: 2.5, via: "TETO" }
       ];
 
@@ -746,7 +739,7 @@
           tipo: "TUE",
           potW,
           disjA,
-          caboMm2: disjA >= 20 ? 2.5 : 2.5,
+          caboMm2: 2.5,
           via: "PISO"
         });
 
@@ -762,10 +755,8 @@
           nomeTue: tue.nome
         });
 
-        // Saída individual do QD1 pelo PISO (nunca encadeada em outra TUE)
         const offsetSaida = (idx + 1) * 0.14;
         const joelhoX = qd.x + 0.45 + offsetSaida;
-        const joelhoY = qd.y - 0.55 - offsetSaida;
 
         eletrodutosPiso.push({
           circuito: codCirc,
@@ -775,7 +766,7 @@
             { x: joelhoX, y: y },
             { x, y }
           ],
-          condutores: `2#2,5+T#2,5`,
+          condutores: "2#2,5+T#2,5",
           diametro: '3/4"'
         });
       });
@@ -786,7 +777,7 @@
       const enquadraMono15kW = potDemandadaW <= 15000;
       const disjGeralA = 63;
       const alimentadorStr = enquadraMono15kW
-        ? '2#16 mm² + T#16 mm² (Ø 1") — Enel-CE 220V Mono'
+        ? '2#16 mm2 + T#16 mm2 (1") - Enel-CE 220V Mono'
         : 'Consultar enquadramento / carga acima do limite mono';
 
       state.projeto = {
@@ -812,7 +803,6 @@
         circuitos
       };
 
-      // Atualiza KPIs
       document.getElementById("kpiPotInst").textContent = `${potInstaladaW.toFixed(0)} W`;
       document.getElementById("kpiPotDem").textContent = `${potDemandadaW.toFixed(0)} W`;
       document.getElementById("kpiEnel").textContent = enquadraMono15kW
@@ -823,9 +813,6 @@
       drawPreview();
     }
 
-    // =========================================================================
-    // 3. PRÉVIA NO CANVAS (PLANTA + QUADRO DE CARGAS + UNIFILAR + MATERIAIS + LEGENDA)
-    // =========================================================================
     const canvas = document.getElementById("previewCanvas");
     const ctx = canvas.getContext("2d");
 
@@ -888,7 +875,6 @@
       const arch = state.arch;
       const proj = state.projeto;
 
-      // Arquitetura base
       ctx.lineWidth = 2;
       ctx.strokeStyle = "#334155";
       for (const seg of arch.paredes) {
@@ -899,7 +885,6 @@
         }
       }
 
-      // Coberta tracejada
       ctx.save();
       ctx.setLineDash([6, 4]);
       ctx.strokeStyle = "#ea580c";
@@ -911,7 +896,6 @@
       }
       ctx.restore();
 
-      // Nomes dos ambientes
       ctx.font = "12px sans-serif";
       ctx.fillStyle = "#475569";
       for (const amb of arch.ambientes) {
@@ -921,7 +905,6 @@
 
       if (!proj) return;
 
-      // Eletrodutos de Teto (contínuo amarelo/âmbar)
       ctx.save();
       ctx.strokeStyle = "#ca8a04";
       ctx.lineWidth = 1.4;
@@ -932,7 +915,6 @@
       }
       ctx.restore();
 
-      // Eletrodutos de Piso das TUEs (tracejado individual)
       ctx.save();
       ctx.setLineDash([5, 4]);
       ctx.strokeStyle = "#0284c7";
@@ -948,7 +930,6 @@
       }
       ctx.restore();
 
-      // Luminárias LED
       for (const lum of proj.luminarias) {
         const sp = toScreen(lum.x, lum.y);
         ctx.beginPath();
@@ -964,7 +945,6 @@
         ctx.fillText(`LED ${lum.potenciaW}W (${lum.circuito})`, sp.x + 10, sp.y + 3);
       }
 
-      // Interruptores
       for (const it of proj.interruptores) {
         const sp = toScreen(it.x, it.y);
         ctx.beginPath();
@@ -980,7 +960,6 @@
         ctx.fillText(it.comando, sp.x + 7, sp.y + 3);
       }
 
-      // Tomadas (TUGs e TUEs com círculo ao redor)
       for (const t of proj.tomadas) {
         const sp = toScreen(t.x, t.y);
         if (t.categoria === "TUE") {
@@ -1000,7 +979,6 @@
         ctx.fillText(`${t.potenciaW}W (${t.circuito})`, sp.x + 13, sp.y + 3);
       }
 
-      // Quadro QD1
       const qsp = toScreen(proj.qd.x, proj.qd.y);
       ctx.fillStyle = "#16a34a";
       ctx.fillRect(qsp.x - 10, qsp.y - 6, 20, 12);
@@ -1010,7 +988,6 @@
       ctx.fillStyle = "#15803d";
       ctx.fillText("QD1 (220V)", qsp.x - 18, qsp.y - 10);
 
-      // Painel lateral de Quadro de Cargas & Legenda no canto direito do canvas
       const px = canvas.width - 290;
       const py = 14;
       ctx.fillStyle = "rgba(248, 250, 252, 0.95)";
@@ -1040,9 +1017,6 @@
       ctx.fillText("── Teto (Contínuo) | -- Piso (Tracejado)", px + 10, cy);
     }
 
-    // =========================================================================
-    // 4. EXPORTADOR DXF ASCII LIMPO (SEM MTEXT COM CAIXA CINZA, TABELAS AO LADO)
-    // =========================================================================
     function dxfLine(layer, color, x1, y1, x2, y2) {
       return `0\nLINE\n8\n${layer}\n62\n${color}\n10\n${x1.toFixed(4)}\n20\n${y1.toFixed(4)}\n30\n0.0\n11\n${x2.toFixed(4)}\n21\n${y2.toFixed(4)}\n31\n0.0\n`;
     }
@@ -1084,7 +1058,6 @@
 
       let entitiesDxf = "";
 
-      // 1. Arquitetura em cinza (cor 8)
       for (const seg of arch.paredes) {
         if (typeof seg.x1 === "number") {
           entitiesDxf += dxfLine("ARQ_PAREDES", 8, seg.x1, seg.y1, seg.x2, seg.y2);
@@ -1099,7 +1072,6 @@
         entitiesDxf += dxfText("ARQ_NOMES", 8, amb.centroide.x - 0.5, amb.centroide.y - 0.35, 0.16, `${amb.nome} (${amb.area.toFixed(1)}m2)`);
       }
 
-      // 2. Eletrodutos de teto (amarelo = 2) e piso (azul/ciano = 4)
       for (const e of proj.eletrodutosTeto) {
         entitiesDxf += dxfLine("EL_ELETRODUTO_TETO", 2, e.from.x, e.from.y, e.to.x, e.to.y);
       }
@@ -1109,19 +1081,16 @@
         }
       }
 
-      // 3. Luminárias LED (verde = 3)
       for (const lum of proj.luminarias) {
         entitiesDxf += dxfCircle("EL_ILUMINACAO", 3, lum.x, lum.y, 0.18);
         entitiesDxf += dxfText("EL_TEXTOS", 3, lum.x + 0.22, lum.y, 0.14, `LED ${lum.potenciaW}W (${lum.circuito})`);
       }
 
-      // 4. Interruptores (verde = 3)
       for (const it of proj.interruptores) {
         entitiesDxf += dxfCircle("EL_INTERRUPTORES", 3, it.x, it.y, 0.10);
         entitiesDxf += dxfText("EL_TEXTOS", 3, it.x + 0.14, it.y, 0.13, it.comando);
       }
 
-      // 5. Tomadas TUGs e TUEs com círculo ao redor (verde = 3)
       for (const t of proj.tomadas) {
         if (t.categoria === "TUE") {
           entitiesDxf += dxfCircle("EL_TOMADAS", 3, t.x, t.y, 0.24);
@@ -1132,11 +1101,9 @@
         entitiesDxf += dxfText("EL_TEXTOS", 3, t.x + 0.28, t.y, 0.14, `${t.potenciaW}W (${t.circuito})`);
       }
 
-      // 6. Quadro QD1
       entitiesDxf += dxfText("EL_QUADRO", 3, proj.qd.x, proj.qd.y + 0.25, 0.18, "QD1");
       entitiesDxf += dxfCircle("EL_QUADRO", 3, proj.qd.x, proj.qd.y, 0.22);
 
-      // 7. Tabelas ao lado direito da planta (sem sobreposição e sem molduras cinzas)
       const tabX = maxX + 2.5;
       let tabY = maxY;
       entitiesDxf += dxfText("EL_QUADRO", 3, tabX, tabY, 0.24, "QUADRO DE CARGAS - ENEL-CE 220V MONO");
@@ -1178,16 +1145,13 @@
       return `0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1024\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n${entitiesDxf}0\nENDSEC\n0\nEOF\n`;
     }
 
-    // =========================================================================
-    // 5. EVENTOS DE INTERFACE
-    // =========================================================================
     function refreshTueSelect() {
       const sel = document.getElementById("tueAmbiente");
       sel.innerHTML = `<option value="">Selecione um ambiente lido...</option>`;
       for (const amb of state.arch.ambientes) {
         const opt = document.createElement("option");
         opt.value = amb.nome;
-        opt.textContent = `${amb.nome} (${amb.area.toFixed(1)} m²)`;
+        opt.textContent = `${amb.nome} (${amb.area.toFixed(1)} m2)`;
         sel.appendChild(opt);
       }
     }
@@ -1198,9 +1162,9 @@
       state.tues.forEach((t, idx) => {
         const div = document.createElement("div");
         div.className = "tue-item";
-        div.innerHTML = `<span><strong>${t.nome}</strong> (${t.ambienteNome || "Geral"}) — ${t.potencia}W</span>`;
+        div.innerHTML = `<span><strong>${t.nome}</strong> (${t.ambienteNome || "Geral"}) &mdash; ${t.potencia}W</span>`;
         const btn = document.createElement("button");
-        btn.textContent = "×";
+        btn.textContent = "x";
         btn.onclick = () => {
           state.tues.splice(idx, 1);
           renderTueList();
@@ -1286,7 +1250,6 @@
     });
     window.addEventListener("mouseup", () => { state.view.isDragging = false; });
 
-    // Inicialização
     resizeCanvas();
     state.arch = buildArchitecture([]);
     refreshTueSelect();
